@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "396975209285",
+    "project_id": "farmocska-af61e",
+    "storage_bucket": "farmocska-af61e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:396975209285:android:5a36cdaf8e0918cc23dc2c",
+        "android_client_info": {
+          "package_name": "hu.farmocska.kezelo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBukb2JyWRQxSW1WmejIqmWcNp_9gApNzQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
