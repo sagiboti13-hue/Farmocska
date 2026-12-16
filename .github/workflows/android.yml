@@ -36,9 +36,15 @@ jobs:
           JSON
           npx cap add android
           cp ../google-services.json android/app/google-services.json
-          # ikon
-          mkdir -p assets && cp ../icon-512.png assets/icon-only.png && cp ../icon-512.png assets/icon-foreground.png
-          npx -y @capacitor/assets@4 generate --android --iconBackgroundColor '#1f4d2e' --splashBackgroundColor '#1f4d2e' || echo "ikon generálás kihagyva"
+          # ikon (egyszerű, nem adaptív ikon minden felbontásban)
+          R=android/app/src/main/res
+          rm -rf $R/mipmap-anydpi-v26
+          for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            n=${d%%:*}; z=${d##*:}; mkdir -p $R/mipmap-$n
+            rm -f $R/mipmap-$n/ic_launcher*.png $R/mipmap-$n/ic_launcher*.webp
+            convert ../icon-512.png -resize ${z}x${z} $R/mipmap-$n/ic_launcher.png 2>/dev/null || cp ../icon-512.png $R/mipmap-$n/ic_launcher.png
+            cp $R/mipmap-$n/ic_launcher.png $R/mipmap-$n/ic_launcher_round.png
+          done
           # értesítési kis ikon (fehér pajta) és alapértelmezett csatorna
           mkdir -p android/app/src/main/res/drawable
           cat > android/app/src/main/res/drawable/ic_stat_farm.xml <<'XML'
