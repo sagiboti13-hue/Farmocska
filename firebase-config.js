@@ -8,3 +8,7 @@ export const firebaseConfig = {
   messagingSenderId: "396975209285",
   appId: "1:396975209285:web:578584e2da05594623dc2c"
 };
+
+// Telefonos értesítésekhez: Firebase-konzol → Project settings → Cloud Messaging
+// → Web Push certificates → Generate key pair. A kapott kulcsot ide másold.
+export const vapidKey = "";

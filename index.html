@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Farmocska kezelető</title>
+<title>Farmocska kezelő</title>
 <meta name="theme-color" content="#1f4d2e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -11,124 +11,149 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f6f1,#0f1611);--card:light-dark(#fff,#18221b);--ink:light-dark(#18211a,#e6ede6);--mute:light-dark(#5d6b60,#9aab9d);--line:light-dark(#dde4dc,#2a362d);--g:#1f4d2e;--g2:light-dark(#2f6b40,#5fae74);--r:#c8401e;--rs:light-dark(#fbe9e3,#3a1f17);--ok:light-dark(#e3f1e6,#1d3324)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--fs:16px;color-scheme:light dark;--bg:light-dark(#f4f6f1,#0f1611);--card:light-dark(#fff,#18221b);--ink:light-dark(#18211a,#e6ede6);--mute:light-dark(#5d6b60,#9aab9d);--line:light-dark(#dde4dc,#2a362d);--g:#1f4d2e;--g2:light-dark(#2f6b40,#5fae74);--r:#c8401e;--rs:light-dark(#fbe9e3,#3a1f17);--ok:light-dark(#e3f1e6,#1d3324);--pat:none}
+[data-skin=rozsa]{color-scheme:light;--bg:#fdf3f6;--card:#fff;--ink:#3b2231;--mute:#8a6577;--line:#f1d5df;--g:#c25f86;--g2:#a8436d;--r:#8e4fa8;--rs:#f7e2ee;--ok:#fbe6ef;--pat:radial-gradient(circle at 20% 30%,#f6cfdc 0 2px,transparent 3px),radial-gradient(circle at 70% 80%,#efd5f3 0 2px,transparent 3px)}
+[data-skin=levendula]{color-scheme:light;--bg:#f4f2fa;--card:#fff;--ink:#2a2640;--mute:#6f6a8a;--line:#e0dcef;--g:#6c5ba7;--g2:#5a4a96;--r:#c2577a;--rs:#f6e4ec;--ok:#ebe7f7;--pat:radial-gradient(circle at 50% 50%,#e4def5 0 1.5px,transparent 2.5px)}
+[data-skin=traktor]{color-scheme:light;--bg:#f1f4f8;--card:#fff;--ink:#14202e;--mute:#566577;--line:#d6dfe9;--g:#1d3f6e;--g2:#1d5fa8;--r:#e2711d;--rs:#fdebdc;--ok:#e2ecf8}
+[data-skin=erdo]{color-scheme:light;--bg:#f3efe7;--card:#fffdf8;--ink:#2b2418;--mute:#6f6450;--line:#e2d9c6;--g:#2e4a2c;--g2:#3f6b3a;--r:#8a5a2b;--rs:#f3e6d6;--ok:#e6ecdc}
+[data-skin=ejszaka]{color-scheme:dark;--bg:#0e1116;--card:#171c24;--ink:#e4e8ef;--mute:#98a2b3;--line:#283040;--g:#121821;--g2:#7fb0e8;--r:#f08a5d;--rs:#3a2318;--ok:#1a2636}
+[data-kontraszt]{--mute:var(--ink);--line:var(--ink)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);background-image:var(--pat);background-size:46px 46px;color:var(--ink);font:1rem/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
-button,input,select,textarea{font:inherit;font-size:16px}
-button{cursor:pointer;min-height:44px;border-radius:10px;border:0;padding:0 16px;font-weight:600}
+button,input,select,textarea{font:inherit;font-size:max(16px,1rem)}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:0;padding:0 1rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:.4rem}
+[data-kontraszt] button{min-height:56px}[data-kontraszt] input,[data-kontraszt] select,[data-kontraszt] textarea{border-width:2px!important}
 :focus-visible{outline:3px solid var(--r);outline-offset:2px}
-main{max-width:980px;margin:0 auto;padding:16px}
-.mute{color:var(--mute);font-size:14px}
+.i{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.mute{color:var(--mute);font-size:.875rem}
+.neg{color:var(--r)}.pos{color:var(--g2)}
+.sr{position:absolute;left:-9999px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-header{background:var(--g);color:#fff;padding:18px 16px 0}
-header .in{max-width:980px;margin:0 auto}
-header h1{font-size:34px}
-header p{margin:4px 0 12px;color:#cfe3d4;font-size:14px}
-.pill{display:inline-flex;align-items:center;gap:8px;background:#ffffff1f;border-radius:99px;padding:6px 12px;font-size:13px;margin-right:6px}
-.dot{width:9px;height:9px;border-radius:50%;background:#f2c14e}
-.dot.on{background:#7be08f}
-header{padding-bottom:16px}
-.hb{min-height:36px;padding:0 12px;margin:4px 6px 0 0;background:#ffffff24;color:#fff;font-size:14px}
-#login{position:fixed;inset:0;z-index:9;background:var(--g);display:grid;place-items:center;padding:16px}
-#login[hidden]{display:none}
-#lf{background:var(--card);color:var(--ink);border-radius:18px;padding:22px;width:min(420px,100%);display:grid;gap:12px}
-#lf label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
-#lf input{min-height:48px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink)}
-#lmsg{min-height:1.5em;font-size:14px;color:var(--r)}
-.navw{margin-top:14px;display:block;max-width:420px}
-#nav{width:100%;min-height:48px;border-radius:12px;border:0;padding:0 14px;font-size:18px;font-weight:600;background:#fff;color:#1f4d2e;appearance:auto}
+header{background:var(--g);color:#fff;padding:14px 16px 16px}
+header .in{max-width:1000px;margin:0 auto;display:grid;gap:10px}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between}
+header h1{font-size:2rem}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#ffffff22;border-radius:99px;padding:5px 12px;font-size:.8rem}
+.dot{width:9px;height:9px;border-radius:50%;background:#f2c14e}.dot.on{background:#7be08f}
+.mb{position:relative;background:#ffffff22;color:#fff;min-width:48px;padding:0 12px}
+.badge[hidden]{display:none!important}
+.badge{position:absolute;top:-4px;right:-4px;background:#e5352b;color:#fff;border-radius:99px;font-size:.72rem;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px;font-weight:700}
+.navrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#nav{flex:1 1 260px;max-width:440px;min-height:48px;border-radius:12px;border:0;padding:0 14px;font-size:1.1rem;font-weight:600;background:#fff;color:#1f2a22}
 </style>
 <header><div class="in">
-<h1>Farmocska kezelető</h1>
-<p>Kecske · Disznó · Nyúl · Baromfi · Kert · Feldolgozás · Pénzügy · Munka · Készlet · Gépek</p>
-<span class="pill"><span class="dot" id="sdot"></span><span id="stxt">Kapcsolódás…</span></span><span class="pill" id="who" hidden></span><button class="hb" id="pw" hidden>Jelszócsere</button><button class="hb" id="out" hidden>Kilépés</button>
-<label class="navw"><span style="position:absolute;left:-9999px">Menü</span><select id="nav"></select></label>
+ <div class="top"><h1>Farmocska kezelő</h1><button class="mb" id="msgb" hidden aria-label="Üzenetek"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="badge" id="msgc" hidden></span></button></div>
+ <div class="navrow"><label class="sr" for="nav">Menü</label><select id="nav" hidden></select><span class="pill"><span class="dot" id="sdot"></span><span id="stxt">Kapcsolódás…</span></span></div>
 </div></header>
 
 <style>
-.sec{margin:18px 0 26px}
+main{max-width:1000px;margin:0 auto;padding:16px}
+.sec{margin:16px 0 26px}
 .sh{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.sh h2{font-size:28px}
+.sh h2{font-size:1.75rem;display:flex;gap:8px;align-items:center}
 .add{background:var(--r);color:#fff}
+.pri{background:var(--g2);color:#fff}
 .ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.del{background:var(--rs);color:var(--r)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.kpi b{display:block;font:700 34px/1.05 "Barlow Condensed",sans-serif}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font:700 2rem/1.05 "Barlow Condensed",sans-serif}
 .kpi.hot b{color:var(--r)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h2{font-size:1.45rem;display:flex;gap:8px;align-items:center}
 .list{display:grid;gap:8px}
-.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;width:100%;text-align:left;color:var(--ink);font-weight:400;min-height:56px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;width:100%;text-align:left;color:var(--ink);font-weight:400;min-height:58px}
 .row .t{font-weight:600}
-.row .v{font:700 22px "Barlow Condensed",sans-serif;white-space:nowrap}
-.neg{color:var(--r)}.pos{color:var(--g2)}
+.row .v{font:700 1.35rem "Barlow Condensed",sans-serif;white-space:nowrap;text-align:right}
+.row .ic{color:var(--g2);font-size:1.3rem}
+.lft{display:flex;gap:12px;align-items:center}
 .bars{display:grid;gap:8px}
-.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
-.bar i{display:block;height:14px;border-radius:4px;background:var(--g2)}
-.bar i.r{background:var(--r)}
-.spark{display:flex;align-items:end;gap:3px;height:90px;margin-top:10px}
-.spark i{flex:1;background:var(--g2);border-radius:3px 3px 0 0;min-height:2px}
-.todo{display:grid;gap:6px;margin:0;padding:0;list-style:none}
-.todo li{padding:10px 12px;border-radius:10px;background:var(--ok)}
-.todo li.w{background:var(--rs)}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.875rem}
+.bar i{display:block;height:14px;border-radius:4px;background:var(--g2)}.bar i.r{background:var(--r)}
+.spark{display:flex;align-items:end;gap:3px;height:90px;margin-top:10px}.spark i{flex:1;background:var(--g2);border-radius:3px 3px 0 0;min-height:2px}
+.ev{display:grid;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.ev li{padding:10px 12px;border-radius:10px;background:var(--ok);display:flex;gap:10px;align-items:center}
+.ev li.w{background:var(--rs)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
 .empty{padding:18px;border:2px dashed var(--line);border-radius:14px;color:var(--mute);text-align:center}
+.tag{display:inline-block;border-radius:99px;padding:1px 9px;font-size:.78rem;font-weight:600;background:var(--ok);color:var(--g2);margin-right:4px}
+.tag.w{background:var(--rs);color:var(--r)}
+.banner{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.x{background:transparent;color:var(--mute);min-width:44px;padding:0}
+details summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
 </style>
 <main id="view"></main>
-<div id="login"><form id="lf"><h1 style="font-size:32px;color:var(--g2)">Farmocska kezelető</h1><p class="mute" style="margin:0">Lépj be a családi fiókoddal.</p><label>E-mail<input id="lem" type="email" autocomplete="username" required></label><label>Jelszó<input id="lpw" type="password" autocomplete="current-password" required></label><button class="add">Belépés</button><button type="button" class="ghost" id="lfg">Elfelejtett jelszó</button><div id="lmsg" role="status"></div></form></div>
 
 <style>
-.bed{background:light-dark(#fdf1ec,#261a15);border:2px solid light-dark(#e9b9a6,#5a3022);border-radius:14px;padding:12px 14px;width:100%;text-align:left;color:var(--ink);font-weight:400}
+.bed{background:var(--rs);border:2px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;text-align:left;color:var(--ink);font-weight:400;display:block}
 .bed .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.code{background:var(--r);color:#fff;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600}
-.tag{background:var(--ok);color:var(--g2);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600}
-.bed h3{font-size:22px;margin-top:8px}
-.blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px;margin:10px 0;padding:6px;border:1px solid light-dark(#e9b9a6,#5a3022);border-radius:8px}
-.blocks span{background:var(--r);color:#fff;border-radius:5px;text-align:center;font-size:13px;padding:8px 0}
-.facts{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
-.facts b{color:var(--ink)}
-.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.big button{min-height:96px;font-size:20px;background:var(--g);color:#fff;border-radius:16px}
+.code{background:var(--r);color:#fff;border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:600}
+.bed h3{font-size:1.35rem;margin-top:8px}
+.blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:8px}
+.blocks span{background:var(--r);color:#fff;border-radius:5px;text-align:center;font-size:.8rem;padding:8px 0}
+.facts{display:flex;gap:16px;flex-wrap:wrap;font-size:.875rem;color:var(--mute)}.facts b{color:var(--ink)}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.big button{min-height:104px;font-size:1.15rem;background:var(--g);color:#fff;border-radius:16px;flex-direction:column}
+.big button .i{width:2rem;height:2rem}
 .big button.r{background:var(--r)}
-dialog{border:0;border-radius:18px;padding:0;width:min(520px,94vw);background:var(--card);color:var(--ink)}
+[data-kontraszt] .big button{min-height:130px;font-size:1.35rem}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.prod,.skin{justify-content:stretch;justify-items:start}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;color:var(--ink);font-weight:400;display:grid;gap:4px;align-content:start;width:100%;min-height:120px}
+.prod.zero{opacity:.55}
+.prod .k{display:flex;gap:8px;align-items:center;color:var(--g2);font-weight:600;font-size:.85rem}
+.prod b{font:700 1.5rem/1.1 "Barlow Condensed",sans-serif}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.msg.uj{border:2px solid var(--r)}
+.msg p{margin:6px 0 0;white-space:pre-wrap}
+.skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.skin{border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--card);color:var(--ink);display:grid;gap:6px;min-height:84px;font-weight:600}
+.skin.on{border-color:var(--r)}
+.sw{display:flex;height:26px;border-radius:6px;overflow:hidden}.sw i{flex:1}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{border:1px solid var(--line);background:var(--card);color:var(--ink)}.seg button.on{background:var(--g2);color:#fff;border-color:var(--g2)}
+.trow{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}
+.trow button{min-width:44px;padding:0 8px}
+.chk{display:flex!important;flex-direction:row!important;gap:10px;align-items:center;min-height:44px;color:var(--ink)!important;font-size:1rem!important}
+.chk input{width:22px;height:22px;min-height:0!important}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,96vw);max-height:92vh;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:#0008}
 dialog form{padding:18px;display:grid;gap:12px}
-dialog label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
-dialog input,dialog select,dialog textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink)}
+dialog h2{font-size:1.6rem;outline:none}
+dialog label{display:grid;gap:4px;font-size:.875rem;color:var(--mute)}
+dialog input,dialog select,dialog textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);width:100%}
+dialog textarea{min-height:90px}
 .acts{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
-.del{background:var(--rs);color:var(--r)}
+.acts span{display:flex;gap:8px;flex-wrap:wrap}
+.rrow{display:grid!important;grid-template-columns:minmax(0,1fr) 7.5em;gap:4px 10px!important;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;color:var(--ink)!important;font-size:1rem!important}
+.rrow small{color:var(--mute);grid-column:1/-1}
+.tot{font:700 1.6rem "Barlow Condensed",sans-serif;text-align:right}
+.li{border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));align-items:end}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;max-width:92vw;z-index:20;font-weight:600}
+#toast[hidden]{display:none}
+#login{position:fixed;inset:0;z-index:9;background:var(--g);display:grid;place-items:center;padding:16px}
+#login[hidden]{display:none}
+#lf{background:var(--card);color:var(--ink);border-radius:18px;padding:22px;width:min(420px,100%);display:grid;gap:12px}
+#lf label{display:grid;gap:4px;font-size:.875rem;color:var(--mute)}
+#lf input{min-height:48px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink)}
+#lmsg{min-height:1.5em;font-size:.875rem;color:var(--r)}
 </style>
 <dialog id="dlg"><form id="frm"></form></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="login"><form id="lf"><h1 style="font-size:2rem;color:var(--g2)">Farmocska kezelő</h1><p class="mute" style="margin:0">Lépj be a családi fiókoddal.</p><label>E-mail<input id="lem" type="email" autocomplete="username" required></label><label>Jelszó<input id="lpw" type="password" autocomplete="current-password" required></label><button class="add">Belépés</button><button type="button" class="ghost" id="lfg">Elfelejtett jelszó</button><div id="lmsg" role="status"></div></form></div>
 
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,onSnapshot,doc,setDoc,deleteDoc} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-import {firebaseConfig} from './firebase-config.js';
-const AG=['Kecske','Disznó','Nyúl','Baromfi','Kert','Takarmány','Gépek','Egyéb'];
-const FAJ=['Kecske','Disznó','Nyúl','Tyúk','Kacsa','Galamb','Fürj','Egyéb'];
-const M={
- allat:{t:'Állatok',f:[['faj','Faj','sel:'+FAJ.join('|')],['db','Darabszám','num',1],['nev','Név (nem kötelező)'],['hely','Hely (pl. kisház)'],['fulszam','Jelölés / fülszám (nem kötelező)'],['szul','Született / érkezett','date0'],['megj','Megjegyzés']]},
- alom:{t:'Almozások',f:[['faj','Faj','sel:Nyúl|Disznó|Kecske|Egyéb'],['anya','Anya'],['apa','Apa / bak (nem kötelező)'],['fedez','Fedeztetés','date0'],['ellés','Almozás / ellés','date0'],['szul','Született (db)','num'],['elhull','Elhullott (db)','num'],['valaszt','Választás','date0'],['megj','Megjegyzés']]},
- keltetes:{t:'Keltetések',f:[['faj','Faj','sel:Tyúk|Kacsa|Fürj|Galamb|Egyéb'],['mod','Módszer','sel:Keltetőgép|Kotlós'],['berak','Berakás','date'],['tojas','Berakott tojás (db)','num'],['termeketlen','Terméketlen lámpázáskor (db)','num'],['kikelt','Kikelt (db)','num'],['megj','Megjegyzés']]},
- tojas:{t:'Tojásgyűjtés',f:[['datum','Dátum','date'],['faj','Faj','sel:Tyúk|Kacsa|Fürj|Galamb'],['db','Darab','num']]},
- fejes:{t:'Fejés',f:[['datum','Dátum','date'],['allat','Állat','allat'],['reggel','Reggel (l)','num'],['este','Este (l)','num']]},
- etetes:{t:'Takarmányterv',f:[['takarmany','Takarmány'],['kgnap','kg / nap / állat','num'],['letszam','Létszám (db)','num'],['napok','Napok száma','num',365],['ar','Ár (Ft/kg)','num']]},
- agyas:{t:'Ágyássorok',f:[['kod','Kód (pl. T1-01..06)'],['noveny','Növény'],['fajtak','Fajták'],['db','Ágyások száma','num'],['hossz','Ágyáshossz (m)','num',16],['szel','Ágyásszélesség (m)','num',0.75],['tom2','Tő / m²','num'],['hozam','Várható termés (kg/m²)','num'],['magg','Vetőmag (g)','num'],['palanta','Palántanevelés kezdete','date'],['kiultet','Kiültetés','date'],['terulet','Terület']]},
- feld:{t:'Feldolgozás',f:[['termek','Termék (pl. gouda)'],['datum','Készült','date'],['menny','Mennyiség (kg)','num'],['tej','Felhasznált tej (l)','num'],['erleles','Érlelési idő (nap)','num']]},
- penz:{t:'Pénzmozgás',f:[['datum','Dátum','date'],['tipus','Típus','sel:Bevétel|Kiadás'],['agazat','Ágazat','sel:'+AG.join('|')],['leiras','Leírás'],['osszeg','Összeg (Ft)','num']]},
- munka:{t:'Munkaórák',f:[['datum','Dátum','date'],['ki','Ki dolgozott'],['agazat','Ágazat','sel:'+AG.join('|')],['ora','Óra','num'],['leiras','Mit csinált']]},
- keszlet:{t:'Készlet',f:[['nev','Tétel'],['menny','Mennyiség','num'],['egys','Egység (kg, db, l)'],['min','Riasztási minimum','num']]},
- gep:{t:'Gépek',f:[['nev','Gép'],['uzemora','Üzemóra','num'],['szerviz','Utolsó szerviz','date'],['kov','Következő szerviz','date'],['megj','Megjegyzés']]}
-};
-const TABS=[['attekintes','Áttekintés'],['terep','Terep mód'],['allat','Állat'],['alom','Almozás'],['keltetes','Keltetés'],['kert','Kert'],['feld','Feldolgozás'],['penz','Pénzügy'],['munka','Munka'],['keszlet','Készlet'],['gep','Gépek']];
-const D={};Object.keys(M).forEach(k=>D[k]=[]);
-let db=null,mode='local';
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,onSnapshot,doc,setDoc,deleteDoc,updateDoc,increment,arrayUnion,query,orderBy,limit} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import * as CFG from './firebase-config.js';
+
+/* ---------- segédek ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const n=v=>+v||0;
@@ -136,217 +161,694 @@ const nf=(v,d=0)=>(+v||0).toLocaleString('hu-HU',{maximumFractionDigits:d});
 const pad=x=>String(x).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=()=>iso(new Date());
-const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const now=()=>new Date().toISOString();
+const pd=s=>{if(!s)return null;const[y,m,d]=String(s).slice(0,10).split('-').map(Number);return y?new Date(y,m-1,d):null};
 const addD=(s,k)=>{const d=pd(s);if(!d)return null;d.setDate(d.getDate()+n(k));return d};
 const days=d=>Math.round((d-pd(today()))/864e5);
 const hd=d=>d?d.toLocaleDateString('hu-HU',{month:'short',day:'numeric'}):'';
+const hdt=s=>s?new Date(s).toLocaleString('hu-HU',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
 const yr=()=>today().slice(0,4),mo=()=>today().slice(0,7);
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const sum=(a,f)=>a.reduce((x,r)=>x+n(f(r)),0);
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3500)}
 
-/* tárolás – Firebase */
-const ready=!!(firebaseConfig&&firebaseConfig.apiKey&&!String(firebaseConfig.apiKey).startsWith('IDE'));
-let auth=null,fs=null,unsub=[];
-if(ready){const app=initializeApp(firebaseConfig);auth=getAuth(app);fs=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}
+/* ---------- ikonok ---------- */
+const P={
+ home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+ bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ kecske:'<path d="M8 6C7 3 5 3 4 4"/><path d="M16 6c1-3 3-3 4-2"/><path d="M7 8c0 6 2 10 5 10s5-4 5-10c0-2-2-3-5-3S7 6 7 8z"/><path d="M10 18l2 3 2-3"/><path d="M10 10h.01M14 10h.01"/>',
+ diszno:'<ellipse cx="12" cy="13" rx="8" ry="6"/><ellipse cx="12" cy="14.5" rx="3" ry="2"/><path d="M6 8L5 4l4 3"/><path d="M18 8l1-4-4 3"/><path d="M9 11h.01M15 11h.01M11 14.5h.01M13 14.5h.01"/>',
+ nyul:'<path d="M9.5 9C8.5 5 8.5 2 10 2s1.5 4 1.5 7"/><path d="M12.5 9c0-3 .5-7 2-7s1.5 3 0 7"/><circle cx="12" cy="14.5" r="6"/><path d="M10 13.5h.01M14 13.5h.01M11 16.5h2"/>',
+ tyuk:'<path d="M7 9a3 3 0 0 1 6 0c3 0 7 1 7 6a5 5 0 0 1-5 5H9a5 5 0 0 1-3-9"/><path d="M7 9.5L4 10.5l3 1"/><path d="M8.5 5.5l1-2 1 2 1-2 1 2"/><path d="M10 20v2M14 20v2"/><path d="M9.5 9h.01"/>',
+ kacsa:'<path d="M6 10a3 3 0 0 1 6 0c0 1-1 2-1 3h7c2 0 3 1 3 3a4 4 0 0 1-4 4H9a5 5 0 0 1-4-6"/><path d="M6 10.5H2.5L5 12"/><path d="M8.5 9.5h.01"/>',
+ galamb:'<path d="M3 15c2-5 6-7 11-6l3-3 1.5 4c2 1 3 3 3 5H9z"/><path d="M8 15l-3 4M13 15l1 4"/><path d="M16.5 8.5h.01"/>',
+ furj:'<ellipse cx="13" cy="14" rx="7" ry="5"/><circle cx="7.5" cy="9" r="3"/><path d="M4.5 9.5H2.5"/><path d="M7.5 6c0-1.5 1-2.5 2.5-2.5"/><path d="M13 12l3 1.5M11.5 15l3 1.5"/>',
+ paw:'<circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="10" r="2"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5-2 3-4 3-4 0-4-3z"/>',
+ tojas:'<path d="M12 3c-4 0-7 6-7 11a7 7 0 0 0 14 0c0-5-3-11-7-11z"/>',
+ kelt:'<path d="M12 3c-4 0-7 6-7 11a7 7 0 0 0 14 0c0-5-3-11-7-11z"/><path d="M6.5 12l2.5 2 2-2.5 2 2.5 2.5-2 2 1.5"/>',
+ tej:'<path d="M9 2h6M10 2v3L7 9v12h10V9l-3-4V2"/><path d="M7 13h10"/>',
+ hus:'<path d="M15 4c4 1 6 5 4 9-2 5-8 8-12 6-3-1-4-5-2-8 1-2 3-3 5-3 2-1 3-4 5-4z"/><circle cx="14" cy="10" r="2"/>',
+ sajt:'<path d="M3 17l9-11 9 6v7H3z"/><path d="M3 17h18"/><circle cx="9" cy="15" r="1"/><circle cx="15" cy="13.5" r="1.2"/>',
+ kert:'<path d="M12 21v-8"/><path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6z"/><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"/>',
+ feld:'<path d="M5 9h14l-1.5 11h-11z"/><path d="M3.5 9h17"/><path d="M9 3.5c0 2 2 2 2 4M14 3.5c0 2 2 2 2 4"/>',
+ kosar:'<path d="M3 10h18l-2 10H5z"/><path d="M8 10l4-6 4 6"/><path d="M9 14v3M15 14v3"/>',
+ ugyfel:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c1-3.5 3.5-5 7-5s6 1.5 7 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .7 3.3 2.2 4 5"/>',
+ penz:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18"/><path d="M16 15.5h.01"/><path d="M6 7l10-3 1 3"/>',
+ dij:'<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/>',
+ ora:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ keszlet:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+ gep:'<circle cx="7" cy="17" r="4"/><circle cx="18" cy="18" r="2.5"/><path d="M11 17h4.5"/><path d="M4 13.5V7h7l2 6h6v3"/><path d="M8 7V4"/>',
+ uzem:'<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h12M6 9h6"/><path d="M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/>',
+ orvos:'<path d="M5 3v6a5 5 0 0 0 10 0V3"/><path d="M10 14v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/>',
+ teendo:'<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5L17 4l3 3-2.5 2.5"/>',
+ allomany:'<path d="M4 20V11M10 20V4M16 20v-8M2 20h20"/>',
+ alom:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',
+ beall:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+ bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+ warn:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/>',
+ check:'<path d="M4 12l5 5L20 6"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ naplo:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>',
+ le:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
+ ki:'<path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/>',
+ kulcs:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/>',
+ nap:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ takar:'<path d="M12 21V9"/><path d="M12 9c-3 0-4-2-4-4 3 0 4 2 4 4zM12 9c3 0 4-2 4-4-3 0-4 2-4 4zM12 14c-3 0-4-2-4-4 3 0 4 2 4 4zM12 14c3 0 4-2 4-4-3 0-4 2-4 4z"/>',
+ lista:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+ fel:'<path d="M12 19V5M6 11l6-6 6 6"/>',le2:'<path d="M12 5v14M6 13l6 6 6-6"/>'
+};
+const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[k]||P.paw}</svg>`;
+const FAJIK=['kecske','diszno','nyul','tyuk','kacsa','galamb','furj','paw'];
+const fajIk=f=>(L.fajok.find(x=>x.nev===f)||{}).ikon||'paw';
+const katIk=k=>{const o=L.kategoriak.find(x=>x.nev===k);if(o&&o.ikon)return o.ikon;const s=String(k||'').toLowerCase();return s.includes('tojás')?'tojas':s.includes('hús')?'hus':s.includes('sajt')?'sajt':s.includes('tej')?'tej':'kert'};
+
+/* ---------- alapértelmezett listák ---------- */
+const DEF={
+ fajok:[
+  {nev:'Kecske',ikon:'kecske',vem:150,fejheto:true},{nev:'Disznó',ikon:'diszno',vem:114},{nev:'Nyúl',ikon:'nyul',vem:31},
+  {nev:'Tyúk',ikon:'tyuk',kel:21,lamp:7,tojo:true},{nev:'Kacsa',ikon:'kacsa',kel:28,lamp:8,tojo:true},{nev:'Pézsmakacsa',ikon:'kacsa',kel:35,lamp:10,tojo:true},
+  {nev:'Liba',ikon:'kacsa',kel:29,lamp:9,tojo:true},{nev:'Pulyka',ikon:'tyuk',kel:28,lamp:8,tojo:true},{nev:'Gyöngytyúk',ikon:'tyuk',kel:27,lamp:8,tojo:true},
+  {nev:'Galamb',ikon:'galamb',kel:18,lamp:5,tojo:true},{nev:'Fürj',ikon:'furj',kel:17,lamp:5,tojo:true}],
+ agazatok:['Kecske','Disznó','Nyúl','Baromfi','Kert','Takarmány','Gépek','Egyéb'],
+ kategoriak:[{nev:'Tojás',egyseg:'db',arEgyseg:'db',agazat:'Baromfi',ikon:'tojas',cs1:'Tojásdoboz (10-es)',cs1db:1,cs1per:10,cs2:'Matrica',cs2db:1,cs2per:10},{nev:'Hús',egyseg:'kg',arEgyseg:'kg',agazat:'Disznó',ikon:'hus',cs1:'Vákuumtasak',cs1db:1,cs1per:1},{nev:'Sajt',egyseg:'dkg',arEgyseg:'kg',agazat:'Kecske',ikon:'sajt',cs1:'Sajtos doboz',cs1db:1,cs1per:50,cs2:'Tető',cs2db:1,cs2per:50,cs3:'Matrica',cs3db:1,cs3per:50},{nev:'Tej',egyseg:'l',arEgyseg:'l',agazat:'Kecske',ikon:'tej'},{nev:'Zöldség',egyseg:'kg',arEgyseg:'kg',agazat:'Kert',ikon:'kert'}],
+ feldTermekek:[{nev:'Kecskesajt',erleles:30},{nev:'Ementáli',erleles:28},{nev:'Gouda',erleles:60},{nev:'Túró',erleles:0}],
+ csomag:[{nev:'Tojásdoboz (10-es)',egys:'db'},{nev:'Sajtos doboz',egys:'db'},{nev:'Tető',egys:'db'},{nev:'Matrica',egys:'db'},{nev:'Vákuumtasak',egys:'db'}],
+ kelMod:['Keltetőgép','Kotlós']
+};
+let L=structuredClone(DEF);
+
+/* ---------- modulok ---------- */
+const M={
+ allat:{t:'Állatok',ik:'paw',f:[['faj','Faj','faj'],['db','Darabszám','num',1],['nev','Név (nem kötelező)'],['hely','Hely (pl. kisház)'],['fulszam','Jelölés / fülszám'],['szul','Született / érkezett','date0'],['megj','Megjegyzés','area']]},
+ tojas:{t:'Tojásgyűjtés',ik:'tojas',f:[['datum','Dátum','date'],['faj','Faj','fajTojo'],['db','Darab','num']]},
+ fejes:{t:'Fejés',ik:'tej',f:[['datum','Dátum','date'],['faj','Faj','fajFej'],['allat','Állat','allat'],['reggel','Reggel (l)','num'],['este','Este (l)','num']]},
+ etetes:{t:'Takarmányterv',ik:'takar',f:[['takarmany','Takarmány'],['kgnap','kg / nap / állat','num'],['letszam','Létszám (db)','num'],['napok','Napok száma','num',365],['ar','Ár (Ft/kg)','num']]},
+ allomany:{t:'Állományváltozás',ik:'allomany',f:[['datum','Dátum','date'],['tipus','Típus','sel:Szaporulat|Vásárlás|Eladás|Vágás|Elhullás'],['faj','Faj','faj'],['csoport','Melyik csoport darabszáma változzon','allatId'],['db','Darab','num',1],['kg','Vágott súly (kg, vágásnál)','num'],['ar','Ár (Ft, vételnél/eladásnál)','num'],['megj','Megjegyzés']]},
+ alom:{t:'Fedeztetés/Ellés',ik:'alom',f:[['faj','Faj','fajVem'],['anya','Anya'],['apa','Apa (nem kötelező)'],['fedez','Fedeztetés','date0'],['ellés','Ellés / almozás','date0'],['szul','Született (db)','num'],['elhull','Elhullott (db)','num'],['valaszt','Választás','date0'],['megj','Megjegyzés','area']]},
+ keltetes:{t:'Keltetés',ik:'kelt',f:[['faj','Faj','fajKel'],['mod','Módszer','kelMod'],['berak','Berakás','date'],['tojas','Berakott tojás (db)','num'],['termeketlen','Terméketlen lámpázáskor (db)','num'],['kikelt','Kikelt (db)','num'],['megj','Megjegyzés']]},
+ allatorvos:{t:'Állatorvos',ik:'orvos',f:[['datum','Dátum','date'],['faj','Faj','faj'],['allat','Állat / csoport','allat'],['ok','Ok / tünet'],['kezeles','Kezelés'],['gyogyszer','Gyógyszer'],['adag','Adagolás (pl. naponta 2× 5 ml)'],['napok','Kezelés időtartama (nap)','num'],['idopont','Mikor adni (pl. reggel és este)'],['varakozas','Élelmezés-egészségügyi várakozási idő (nap)','num'],['koltseg','Költség (Ft)','num'],['orvos','Állatorvos neve'],['megj','Megjegyzés','area']]},
+ agyas:{t:'Ágyássorok',ik:'kert',f:[['kod','Kód (pl. T1-01..06)'],['noveny','Növény'],['fajtak','Fajták'],['db','Ágyások száma','num'],['hossz','Ágyáshossz (m)','num',16],['szel','Ágyásszélesség (m)','num',0.75],['tom2','Tő / m²','num'],['hozam','Várható termés (kg/m²)','num'],['magg','Vetőmag (g)','num'],['palanta','Palántanevelés kezdete','date0'],['kiultet','Kiültetés','date0'],['terulet','Terület']]},
+ feld:{t:'Feldolgozás',ik:'feld',f:[['termek','Termék','feldt'],['datum','Készült','date'],['menny','Mennyiség (kg)','num'],['tej','Felhasznált tej (l)','num'],['erleles','Érlelési idő (nap)','num']]},
+ termek:{t:'Termékek',ik:'kosar',f:[['kat','Kategória','kat'],['nev','Pontos megnevezés (pl. érlelt kecskesajt)'],['elerheto','Elérhető mennyiség','num'],['ar','Ár','num'],['megj','Megjegyzés']]},
+ ugyfel:{t:'Elérhetőségek',ik:'ugyfel',f:[['nev','Név'],['tel','Telefon'],['email','E-mail'],['cim','Cím'],['megj','Megjegyzés','area']]},
+ penz:{t:'Pénzmozgás',ik:'penz',f:[['datum','Dátum','date'],['tipus','Típus','sel:Bevétel|Kiadás'],['agazat','Ágazat','agazat'],['leiras','Leírás'],['osszeg','Összeg (Ft)','num']]},
+ dijak:{t:'Befizetendő díjak',ik:'dij',f:[['nev','Megnevezés (pl. kamarai tagdíj)'],['osszeg','Összeg (Ft)','num'],['hatarido','Határidő','date0'],['ism','Ismétlődés','sel:Egyszeri|Havi|Negyedéves|Éves'],['agazat','Ágazat','agazat'],['megj','Megjegyzés']]},
+ munka:{t:'Munkaórák',ik:'ora',f:[['datum','Dátum','date'],['ki','Ki dolgozott'],['agazat','Ágazat','agazat'],['ora','Óra','num'],['oradij','Óradíj (Ft/óra)','num'],['leiras','Mit csinált']]},
+ keszlet:{t:'Készlet',ik:'keszlet',f:[['nev','Tétel'],['menny','Mennyiség','num'],['egys','Egység (kg, db, l)'],['min','Riasztási minimum','num']]},
+ kmozg:{t:'Készletmozgás',ik:'keszlet',f:[['datum','Dátum','date'],['tetel','Tétel','keszletId'],['tipus','Típus','sel:Saját felhasználás|Beérkezés|Selejt / romlás|Csomagolás'],['menny','Mennyiség','num'],['ki','Ki'],['megj','Megjegyzés']]},
+ gep:{t:'Gépek',ik:'gep',f:[['nev','Gép'],['uzemora','Üzemóra','num'],['szerviz','Utolsó szerviz','date0'],['kov','Következő szerviz','date0'],['megj','Megjegyzés']]},
+ geplog:{t:'Géphasználat',ik:'uzem',f:[['datum','Dátum','date'],['gep','Gép','gep'],['munka','Munka (pl. szántás)'],['ora','Munkaóra','num'],['uzemanyag','Üzemanyag (l)','num'],['uzar','Üzemanyag ára (Ft/l)','num'],['tipus','Típus','sel:Saját munka|Bérmunka'],['ugyfel','Megrendelő (bérmunkánál)','ugyfel'],['dij','Díj (Ft, bérmunkánál)','num'],['megj','Megjegyzés']]},
+ teendo:{t:'Karbantartás, fejlesztés, igények',ik:'teendo',f:[['tipus','Típus','sel:Karbantartás|Fejlesztés|Igény'],['cim','Mi a teendő / mire van szükség'],['felelos','Felelős'],['hatarido','Határidő','date0'],['surg','Sürgősség','sel:Közepes|Alacsony|Sürgős'],['allapot','Állapot','sel:Teendő|Folyamatban|Kész'],['menny','Mennyiség (igénynél)'],['koltseg','Becsült költség (Ft)','num'],['agazat','Ágazat','agazat'],['megj','Megjegyzés','area']]}
+};
+const GCOLS=['allat','tojas','fejes','etetes','allomany','alom','keltetes','allatorvos','agyas','feld','termek','ugyfel','penz','dijak','munka','keszlet','kmozg','gep','geplog','teendo','rendeles'];
+const UCOLS=['termek','ugyfel','rendeles'];
+const D={};[...GCOLS,'naplo'].forEach(k=>D[k]=[]);
+
+/* ---------- menü ---------- */
+const MENU=[['attekintes','Áttekintés','home','g'],['terep','Terep mód','bolt','g'],['uzenetek','Üzenetek','mail','gu'],['allat','Állatok','paw','g'],['allomany','Állomány','allomany','g'],['alom','Fedeztetés/Ellés','alom','g'],['keltetes','Keltetés','kelt','g'],['allatorvos','Állatorvos','orvos','g'],['kert','Kert','kert','g'],['feld','Feldolgozás','feld','g'],['ertekesites','Értékesítés','kosar','gu'],['ugyfelek','Elérhetőségek','ugyfel','gu'],['penz','Pénzügy és önköltség','penz','g'],['dijak','Befizetendő díjak','dij','g'],['munka','Munka','ora','g'],['keszlet','Készlet','keszlet','g'],['gep','Gépek','gep','g'],['teendo','Karbantartás és igények','teendo','g'],['beallitas','Beállítások','beall','gu']];
+const SKINS=[['farmocska','Farmocska',['#1f4d2e','#2f6b40','#c8401e']],['rozsa','Rózsakert',['#c25f86','#f7e2ee','#8e4fa8']],['levendula','Levendula',['#6c5ba7','#ebe7f7','#c2577a']],['traktor','Traktor',['#1d3f6e','#1d5fa8','#e2711d']],['erdo','Erdő',['#2e4a2c','#f3efe7','#8a5a2b']],['ejszaka','Éjszaka',['#0e1116','#7fb0e8','#f08a5d']]];
+const TB={tojas:['Tojás','tojas',()=>openForm('tojas')],fejes:['Fejés','tej',()=>openForm('fejes')],munka:['Munkaóra','ora',()=>openForm('munka')],feld:['Feldolgozás','feld',()=>openForm('feld')],bevetel:['Bevétel','penz',()=>openForm('penz',null,{tipus:'Bevétel'})],kiadas:['Kiadás','penz',()=>openForm('penz',null,{tipus:'Kiadás'}),1],keszlet:['Készlet','keszlet',()=>openForm('keszlet')],allomany:['Állományváltozás','allomany',()=>openForm('allomany')],alom:['Fedeztetés/Ellés','alom',()=>openForm('alom')],keltetes:['Keltetés','kelt',()=>openForm('keltetes')],allatorvos:['Állatorvos','orvos',()=>openForm('allatorvos')],geplog:['Géphasználat','uzem',()=>openForm('geplog')],teendo:['Teendő / igény','teendo',()=>openForm('teendo')],felhasznalas:['Saját felhasználás','keszlet',()=>openForm('kmozg',null,{tipus:'Saját felhasználás'})],rendeles:['Rendelés','kosar',()=>openRend()]};
+const BDEF={fs:16,skin:'farmocska',kontraszt:false,start:'',terep:['tojas','fejes','munka','feld','felhasznalas','bevetel','kiadas'],ebren:true,mintaRejt:false};
+
+/* ---------- Firebase ---------- */
+const cfg=CFG.firebaseConfig;
+const ready=!!(cfg&&cfg.apiKey&&!String(cfg.apiKey).startsWith('IDE'));
+let app=null,auth=null,fs=null,unsub=[];
+if(ready){app=initializeApp(cfg);auth=getAuth(app);fs=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}
+const me={uid:'',email:'',rang:'',nev:'',beall:{...BDEF},olvasva:'',popup:''};
+let USERS=[],RANGOK=[],MSG=[],loaded={msg:false,user:false},popped=false;
+const isG=()=>me.rang==='gazda';
 function status(t,on){$('#stxt').textContent=t;$('#sdot').className='dot'+(on?' on':'')}
-function put(m,r){const{id,...x}=r;setDoc(doc(fs,m,id),x).catch(e=>status('Mentés sikertelen: '+(e.code||e.message),0))}
-function del(m,id){deleteDoc(doc(fs,m,id)).catch(e=>status('Törlés sikertelen: '+(e.code||e.message),0))}
-function listen(){
- unsub.forEach(u=>u());
- unsub=Object.keys(M).map(k=>onSnapshot(collection(fs,k),{includeMetadataChanges:true},s=>{
-  D[k]=s.docs.map(d=>({id:d.id,...d.data()}));
-  const p=s.metadata.hasPendingWrites,c=s.metadata.fromCache;
-  status(p?'Mentés folyamatban…':c?'Offline – térerő után szinkronizál':'Szinkronizálva',!p&&!c);render();
- },e=>status(e.code==='permission-denied'?'Nincs jogosultság – ez az e-mail nincs a család listáján':'Szinkron hiba: '+e.code,0)));
-}
+const err=e=>status('Hiba: '+(e.code||e.message),0);
+
+function logit(m,muv,cim){if(m==='naplo')return;const id=nid();setDoc(doc(fs,'naplo',id),{ido:now(),uid:me.uid,ki:me.nev||me.email,mod:M[m]?.t||m,muvelet:muv,cim:String(cim||'').slice(0,140)}).catch(()=>{})}
+const titleOf=(m,r)=>ROW[m]?String(ROW[m](r)[0]).replace(/<[^>]+>/g,''):(r.nev||r.cim||'');
+function put(m,r,old){const{id,...x}=r;x.mod=now();x.modKi=me.nev||me.email;setDoc(doc(fs,m,id),x).catch(err);logit(m,old?'módosítás':'új',titleOf(m,r))}
+function del(m,id){const r=D[m]?.find(z=>z.id===id);deleteDoc(doc(fs,m,id)).catch(err);logit(m,'törlés',r?titleOf(m,r):id)}
+function inc(m,id,field,by){if(!by||!id)return;updateDoc(doc(fs,m,id),{[field]:increment(by)}).catch(err)}
+function addPenz(o){put('penz',{id:nid(),datum:today(),...o})}
+
+/* ---------- belépés ---------- */
 const lmsg=t=>{$('#lmsg').textContent=t};
 const AUTHERR={'auth/invalid-credential':'Hibás e-mail vagy jelszó.','auth/wrong-password':'Hibás e-mail vagy jelszó.','auth/user-not-found':'Hibás e-mail vagy jelszó.','auth/invalid-email':'Érvénytelen e-mail-cím.','auth/too-many-requests':'Túl sok próbálkozás – várj pár percet.','auth/network-request-failed':'Nincs internetkapcsolat.','auth/user-disabled':'Ez a fiók le van tiltva.'};
-if(!ready){lmsg('A firebase-config.js még nincs kitöltve – lásd az útmutatót.');status('Nincs beállítva',0)}
+function stop(){unsub.forEach(f=>{try{f()}catch(e){}});unsub=[]}
+function sub(ref,cb){unsub.push(onSnapshot(ref,{includeMetadataChanges:true},s=>{cb(s);const p=s.metadata.hasPendingWrites,c=s.metadata.fromCache;status(p?'Mentés folyamatban…':c?'Offline – térerő után szinkronizál':'Szinkronizálva',!p&&!c)},e=>status(e.code==='permission-denied'?'Nincs jogosultság':'Szinkron hiba: '+e.code,0)))}
+if(!ready){lmsg('A firebase-config.js még nincs kitöltve.');status('Nincs beállítva',0)}
 else onAuthStateChanged(auth,u=>{
- $('#login').hidden=!!u;['#who','#pw','#out'].forEach(x=>$(x).hidden=!u);
- if(u){$('#who').textContent=u.email;status('Kapcsolódás…',0);listen()}
- else{unsub.forEach(f=>f());unsub=[];Object.keys(D).forEach(k=>D[k]=[]);render();status('Kijelentkezve',0)}
+ stop();Object.keys(D).forEach(k=>D[k]=[]);USERS=[];RANGOK=[];MSG=[];me.rang='';popped=false;loaded={msg:false,user:false};
+ $('#login').hidden=!!u;
+ if(!u){$('#nav').hidden=true;$('#msgb').hidden=true;$('#view').innerHTML='';status('Kijelentkezve',0);return}
+ me.uid=u.uid;me.email=(u.email||'').toLowerCase();status('Kapcsolódás…',0);
+ $('#view').innerHTML='<p class="mute">Betöltés…</p>';
+ unsub.push(onSnapshot(doc(fs,'rangok',me.email),s=>{
+  const r=s.exists()?s.data().rang:'';
+  if(r!==me.rang){me.rang=r;start()}
+ },()=>{me.rang='';noAccess()}));
 });
-$('#lf').addEventListener('submit',async e=>{
- e.preventDefault();if(!ready)return;lmsg('Belépés…');
- try{await signInWithEmailAndPassword(auth,$('#lem').value.trim(),$('#lpw').value);lmsg('');$('#lpw').value=''}catch(er){lmsg(AUTHERR[er.code]||('Hiba: '+er.code))}
-});
-$('#lfg').addEventListener('click',async()=>{
- const em=$('#lem').value.trim();if(!ready)return;if(!em){lmsg('Írd be fent az e-mail-címed, aztán nyomd meg újra.');return}
- try{await sendPasswordResetEmail(auth,em);lmsg('Ha ez a cím szerepel a rendszerben, küldtünk egy jelszó-visszaállító e-mailt.')}catch(er){lmsg(AUTHERR[er.code]||('Hiba: '+er.code))}
-});
-$('#out').addEventListener('click',()=>signOut(auth));
-$('#pw').addEventListener('click',async()=>{try{await sendPasswordResetEmail(auth,auth.currentUser.email);status('Jelszócseréhez e-mailt küldtünk: '+auth.currentUser.email,1)}catch(er){status('Nem sikerült: '+er.code,0)}});
+function noAccess(){$('#nav').hidden=true;$('#msgb').hidden=true;$('#view').innerHTML=`<section class="sec card"><h2>Nincs még rangod</h2><p>Be vagy jelentkezve (${esc(me.email)}), de a fiókodhoz még nincs rang rendelve. Kérd meg Botondot, hogy vegyen fel Gazdaként vagy Ügyintézőként.</p><button class="ghost" id="kilep">${ic('ki')} Kilépés</button></section>`;status('Nincs rang',0)}
+function start(){
+ const keep=unsub.shift();stop();unsub.push(keep);loaded={msg:false,user:false};popped=false;
+ if(!me.rang||!['gazda','ugyintezo'].includes(me.rang)){noAccess();return}
+ sub(doc(fs,'felhasznalok',me.uid),s=>{
+  const d=s.exists()?s.data():{};me.nev=d.nev||'';me.beall={...BDEF,...(d.beall||{})};me.olvasva=d.olvasva||'';me.popup=d.popup||'';
+  if(!loaded.user){loaded.user=true;setDoc(doc(fs,'felhasznalok',me.uid),{email:me.email,utolso:now(),...(d.nev?{}:{nev:me.email.split('@')[0]})},{merge:true}).catch(()=>{});
+   const h=location.hash.slice(1);cur=allowed(h)?h:allowed(me.beall.start)?me.beall.start:(isG()?'attekintes':'ertekesites')}
+  applyBeall();render();maybePopup();
+ });
+ sub(doc(fs,'listak','beallitas'),s=>{const d=s.exists()?s.data():{};L={...structuredClone(DEF),...d};render()});
+ sub(collection(fs,'felhasznalok'),s=>{USERS=s.docs.map(d=>({id:d.id,...d.data()}));render()});
+ sub(collection(fs,'rangok'),s=>{RANGOK=s.docs.map(d=>({id:d.id,...d.data()}));render()});
+ sub(query(collection(fs,'uzenetek'),orderBy('ido','desc'),limit(300)),s=>{MSG=s.docs.map(d=>({id:d.id,...d.data()}));loaded.msg=true;render();maybePopup()});
+ (isG()?GCOLS:UCOLS).forEach(k=>sub(collection(fs,k),s=>{D[k]=s.docs.map(d=>({id:d.id,...d.data()}));render()}));
+ if(isG())sub(query(collection(fs,'naplo'),orderBy('ido','desc'),limit(200)),s=>{D.naplo=s.docs.map(d=>({id:d.id,...d.data()}));if(cur==='naplo')render()});
+ $('#nav').hidden=false;$('#msgb').hidden=false;
+}
+$('#lf').addEventListener('submit',async e=>{e.preventDefault();if(!ready)return;lmsg('Belépés…');try{await signInWithEmailAndPassword(auth,$('#lem').value.trim(),$('#lpw').value);lmsg('');$('#lpw').value=''}catch(er){lmsg(AUTHERR[er.code]||('Hiba: '+er.code))}});
+$('#lfg').addEventListener('click',async()=>{const em=$('#lem').value.trim();if(!ready)return;if(!em){lmsg('Írd be fent az e-mail-címed, aztán nyomd meg újra.');return}try{await sendPasswordResetEmail(auth,em);lmsg('Ha ez a cím szerepel a rendszerben, küldtünk egy jelszó-visszaállító e-mailt.')}catch(er){lmsg(AUTHERR[er.code]||('Hiba: '+er.code))}});
 
-/* számítások */
-const VEM={Nyúl:31,Disznó:114,Kecske:150},KEL={Tyúk:21,Kacsa:28,Fürj:17,Galamb:18},LAMP={Tyúk:7,Kacsa:8,Fürj:5,Galamb:5};
-const alomExp=r=>r['ellés']?null:(r.fedez&&VEM[r.faj]?addD(r.fedez,VEM[r.faj]):null);
-const kelExp=r=>r.berak?addD(r.berak,KEL[r.faj]||21):null;
-const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
+/* ---------- beállítások alkalmazása ---------- */
+let wl=null;
+async function wake(on){try{if(on&&!wl&&'wakeLock' in navigator){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}if(!on&&wl){await wl.release();wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake(cur==='terep'&&me.beall.ebren)});
+function applyBeall(){const b=me.beall,r=document.documentElement;r.style.setProperty('--fs',(b.fs||16)+'px');r.dataset.skin=b.skin||'farmocska';if(b.kontraszt)r.dataset.kontraszt='1';else delete r.dataset.kontraszt;const sk=SKINS.find(s=>s[0]===b.skin);document.querySelector('meta[name=theme-color]').content=sk?sk[2][0]:'#1f4d2e'}
+function saveBeall(p){me.beall={...me.beall,...p};applyBeall();setDoc(doc(fs,'felhasznalok',me.uid),{beall:me.beall},{merge:true}).catch(err);render()}
+
+/* ---------- számítások ---------- */
+const faj=f=>L.fajok.find(x=>x.nev===f)||{};
 const bedCalc=r=>{const m2=n(r.db)*n(r.hossz)*n(r.szel);return{m2,pal:m2*n(r.tom2),kg:m2*n(r.hozam)}};
 const milk=r=>n(r.reggel)+n(r.este);
 const feedYear=r=>n(r.kgnap)*n(r.letszam)*n(r.napok);
 const stock=name=>D.keszlet.find(k=>(k.nev||'').trim().toLowerCase()===(name||'').trim().toLowerCase());
-const byDate=a=>[...a].sort((x,y)=>(y.datum||'').localeCompare(x.datum||''));
+const alomExp=r=>r['ellés']?null:(r.fedez&&faj(r.faj).vem?addD(r.fedez,faj(r.faj).vem):null);
+const kelDone=r=>r.kikelt!==''&&r.kikelt!=null;
+const kelExp=r=>r.berak?addD(r.berak,faj(r.faj).kel||21):null;
+const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
+const allatLbl=a=>a.nev||[a.faj,a.hely].filter(Boolean).join(', ');
+const kat=k=>L.kategoriak.find(x=>x.nev===k)||{nev:k,egyseg:'db',arEgyseg:'db',agazat:'Egyéb'};
+const FAC={kg:{kg:1,dkg:100,g:1000},dkg:{kg:.01,dkg:1,g:10},g:{kg:.001,dkg:.1,g:1}};
+const fac=k=>FAC[k.egyseg]?.[k.arEgyseg]??1;
+const lineAr=t=>n(t.menny)*n(t.fac)*n(t.ar);
+const rendOssz=r=>sum(r.tetelek||[],lineAr);
+const csomagNeed=tet=>{const o={};(tet||[]).forEach(t=>{const k=kat(t.kat);[1,2,3].forEach(i=>{const nv=k['cs'+i];if(!nv||!n(k['cs'+i+'per']))return;o[nv]=(o[nv]||0)+Math.ceil(n(t.menny)/n(k['cs'+i+'per']))*(n(k['cs'+i+'db'])||1)})});return o};
+const csomagOpen=()=>{const o={};D.rendeles.filter(r=>!r.torolt&&!r.kesz).forEach(r=>Object.entries(csomagNeed(r.tetelek)).forEach(([k,v])=>o[k]=(o[k]||0)+v));return o};
+function csomagApply(r,sign){Object.entries(csomagNeed(r.tetelek)).forEach(([nv,q])=>{const s=stock(nv);if(!s)return;inc('keszlet',s.id,'menny',-sign*q);put('kmozg',{id:nid(),datum:today(),tetel:s.id,tipus:sign>0?'Csomagolás':'Beérkezés',menny:q,ki:me.nev||'',megj:(sign>0?'Rendelés: ':'Visszavonva: ')+(r.ugyfelNev||'')})})}
+const msgVis=m=>m.szerzo===me.uid||(m.cimzettek||[]).some(c=>c==='mindenki'||c===me.uid||c==='r:'+me.rang);
+const unread=()=>MSG.filter(m=>msgVis(m)&&m.szerzo!==me.uid&&(m.ido||'')>(me.olvasva||''));
+const munkaErt=r=>n(r.ora)*n(r.oradij);
+const kezVege=r=>n(r.napok)?addD(r.datum,n(r.napok)-1):null;
+const kezNap=r=>{const v=kezVege(r);if(!v)return null;const d=-days(pd(r.datum)),k=d+1;return days(v)>=0&&d>=0?k:null};
+const varVege=r=>n(r.varakozas)?addD(r.datum,r.varakozas):null;
 
-/* sorok */
-const ROW={
- allat:r=>[r.nev?`${r.nev} (${r.faj||'állat'})`:(r.faj||'Állat'),[r.hely,r.fulszam,r.megj].filter(Boolean).map(esc).join(' · '),nf(n(r.db)||1)+' db'],
- alom:r=>{const e=alomExp(r),el=n(r.szul)-n(r.elhull);return[`${r.faj||'Alom'}${r.anya?' – '+r.anya:''}`,r['ellés']?`almozott ${hd(pd(r['ellés']))}`+(n(r.elhull)?` · ${nf(r.elhull)} elhullott`:'')+(r.valaszt?` · választás ${hd(pd(r.valaszt))}`:''):e?`fedeztetve ${hd(pd(r.fedez))} · várható ${hd(e)} (${days(e)} nap)`:'',r['ellés']?nf(el)+' élő':'vemhes']},
- keltetes:r=>{const e=kelExp(r),d=e?days(e):null,done=r.kikelt!==''&&r.kikelt!=null;return[`${r.faj||'Keltetés'} – ${r.mod||''}`,`berakva ${hd(pd(r.berak))} · ${nf(r.tojas)} tojás`+(done?` · ${nf(r.kikelt)} kikelt`:e?` · kelés ${hd(e)}`:''),done?pct(n(r.kikelt),n(r.tojas)):d>0?`még ${d} nap`:'kelés!']},
- tojas:r=>[r.faj||'Tojás',hd(pd(r.datum)),nf(r.db)+' db'],
- fejes:r=>[hd(pd(r.datum)),r.allat||'Állomány',nf(milk(r),1)+' l'],
- etetes:r=>{const y=feedYear(r),s=stock(r.takarmany);return[r.takarmany||'Takarmány',`${nf(r.kgnap,1)} kg × ${nf(r.letszam)} db × ${nf(r.napok)} nap`+(s?` · készlet ${nf(s.menny)} ${esc(s.egys)}`:'')+(n(r.ar)?` · ${nf(y*n(r.ar))} Ft`:''),nf(y/1000,1)+' t']},
- feld:r=>{const k=addD(r.datum,r.erleles),d=k?days(k):null;return[r.termek||'Termék',`${hd(pd(r.datum))} · ${nf(r.menny,1)} kg`+(n(r.tej)?` · ${nf(r.tej)} l tej`:''),d==null?'':d>0?`még ${d} nap`:'kész']},
- penz:r=>[r.leiras||r.agazat,`${hd(pd(r.datum))} · ${esc(r.agazat)}`,`<span class="${r.tipus==='Kiadás'?'neg':'pos'}">${r.tipus==='Kiadás'?'−':'+'}${nf(r.osszeg)} Ft</span>`],
- munka:r=>[r.leiras||r.agazat,`${hd(pd(r.datum))} · ${esc(r.ki)} · ${esc(r.agazat)}`,nf(r.ora,1)+' ó'],
- keszlet:r=>[r.nev,n(r.min)&&n(r.menny)<n(r.min)?'<span class="neg">Fogyóban – minimum '+nf(r.min)+'</span>':'',nf(r.menny,1)+' '+esc(r.egys)],
- gep:r=>{const d=r.kov?days(pd(r.kov)):null;return[r.nev,[n(r.uzemora)?nf(r.uzemora)+' üzemóra':'',r.kov?`szerviz: ${hd(pd(r.kov))}`:''].filter(Boolean).join(' · '),d!=null&&d<=30?'<span class="neg">'+(d<0?'lejárt':d+' nap')+'</span>':'']}
-};
-function list(m,lim=80){
- const a=(M[m].f[0][2]==='date'?byDate(D[m]):D[m]).slice(0,lim);
- if(!a.length)return `<div class="empty">Még nincs bejegyzés. Az „Új” gombbal adhatsz hozzá.</div>`;
- return `<div class="list">${a.map(r=>{const[t,s,v]=ROW[m](r);return `<button class="row" data-ed="${m}" data-id="${esc(r.id)}"><span><span class="t">${esc(t)}</span><br><span class="mute">${s}</span></span><span class="v">${v}</span></button>`}).join('')}</div>`;
+function events(){
+ const T=[];const P=(d,t,ik,w)=>T.push({d,t,ik,w});
+ D.feld.forEach(r=>{const k=addD(r.datum,r.erleles);if(k&&n(r.erleles)){const d=days(k);if(d>=-3&&d<=21)P(d,`${r.termek}: ${d>0?`${d} nap múlva megérik (${hd(k)})`:'megérett'}`,'sajt',d<=2)}});
+ D.alom.forEach(r=>{const e=alomExp(r);if(e){const d=days(e);if(d<=14)P(d,`${r.faj} ${r.anya||''}: ellés várható ${d>0?d+' nap múlva ('+hd(e)+')':d===0?'ma':'– esedékes'}`,fajIk(r.faj),d<=3)}});
+ D.keltetes.forEach(r=>{if(kelDone(r))return;const l=addD(r.berak,faj(r.faj).lamp||7),e=kelExp(r);if(l){const d=days(l);if(d>=0&&d<=3)P(d,`${r.faj} keltetés: lámpázás ${d?d+' nap múlva':'ma'}`,'kelt',d===0)}if(e){const d=days(e);if(d<=5)P(d,`${r.faj} keltetés: kelés ${d>0?d+' nap múlva':d===0?'ma':'esedékes – írd be, hány kelt ki'}`,'kelt',d<=1)}});
+ D.allatorvos.forEach(r=>{const k=kezNap(r);if(k)P(0,`Gyógyszer ma: ${r.allat||r.faj} – ${r.gyogyszer||r.kezeles||'kezelés'}${r.adag?', '+r.adag:''}${r.idopont?' ('+r.idopont+')':''} – ${k}/${n(r.napok)}. nap`,'orvos',1)});
+ D.allatorvos.forEach(r=>{const v=varVege(r);if(v){const d=days(v);if(d>=0)P(d,`${r.allat||r.faj}: várakozási idő még ${d} napig (${hd(v)}) – a termék nem értékesíthető`,'orvos',1)}});
+ D.gep.forEach(r=>{const p=pd(r.kov);if(p){const d=days(p);if(d<=30)P(d,`${r.nev}: szerviz ${d<0?'lejárt':d+' nap múlva'}`,'gep',d<=7)}});
+ D.dijak.forEach(r=>{const p=pd(r.hatarido);if(p){const d=days(p);if(d<=14)P(d,`${r.nev}: befizetés ${d<0?'lejárt!':d===0?'ma esedékes':d+' nap múlva'} (${nf(r.osszeg)} Ft)`,'dij',d<=3)}});
+ D.teendo.forEach(r=>{if(r.allapot==='Kész')return;const p=pd(r.hatarido),d=p?days(p):null;if((d!=null&&d<=7)||r.surg==='Sürgős')P(d??0,`${r.tipus}: ${r.cim}${d!=null?` – ${d<0?'lejárt':d===0?'ma':d+' nap'}`:''}${r.surg==='Sürgős'?' (sürgős)':''}`,'teendo',r.surg==='Sürgős'||(d!=null&&d<=1))});
+ D.keszlet.forEach(r=>{if(n(r.min)&&n(r.menny)<n(r.min))P(0,`${r.nev}: fogyóban (${nf(r.menny)} ${r.egys})`,'keszlet',1)});
+ D.etetes.forEach(r=>{const s=stock(r.takarmany);if(s&&n(s.menny)<feedYear(r))P(1,`${r.takarmany}: az éves igényből ${nf(feedYear(r)-n(s.menny))} kg hiányzik`,'takar',0)});
+ Object.entries(csomagOpen()).forEach(([nv,q])=>{const s=stock(nv);if(s&&n(s.menny)<q)P(0,`${nv}: a rendelésekhez ${nf(q)} kell, csak ${nf(s.menny)} van`,'keszlet',1)});
+ const open=D.rendeles.filter(r=>!r.torolt&&!r.kesz).length;if(open)P(0,`${open} rendelés vár előkészítésre`,'kosar',0);
+ return T.sort((a,b)=>a.d-b.d);
 }
-const sec=(m,extra='')=>`<section class="sec"><div class="sh"><h2>${M[m].t}</h2><button class="add" data-new="${m}">+ Új</button></div>${extra}${list(m)}</section>`;
-const bars=(rows,max)=>`<div class="bars">${rows.map(([l,v,txt,red])=>`<div class="bar"><span>${esc(l)}</span><i class="${red?'r':''}" style="width:${max?Math.max(2,Math.abs(v)/max*100):0}%"></i><b>${txt}</b></div>`).join('')}</div>`;
 
-/* nézetek */
+/* ---------- sorok ---------- */
+const ROW={
+ allat:r=>[r.nev?`${r.nev} (${r.faj||'állat'})`:(r.faj||'Állat'),[r.hely,r.fulszam,r.megj].filter(Boolean).map(esc).join(' · '),nf(n(r.db)||1)+' db',fajIk(r.faj)],
+ tojas:r=>[r.faj||'Tojás',hd(pd(r.datum)),nf(r.db)+' db',fajIk(r.faj)],
+ fejes:r=>[hd(pd(r.datum))+' – '+(r.allat||'állomány'),esc(r.faj||''),nf(milk(r),1)+' l','tej'],
+ etetes:r=>{const y=feedYear(r),s=stock(r.takarmany);return[r.takarmany||'Takarmány',`${nf(r.kgnap,2)} kg × ${nf(r.letszam)} db × ${nf(r.napok)} nap`+(s?` · készlet ${nf(s.menny)} ${esc(s.egys)}`:'')+(n(r.ar)?` · ${nf(y*n(r.ar))} Ft`:''),nf(y/1000,1)+' t','takar']},
+ allomany:r=>[`${r.tipus}: ${r.faj||''}`,hd(pd(r.datum))+(n(r.kg)?` · ${nf(r.kg,1)} kg`:'')+(n(r.ar)?` · ${nf(r.ar)} Ft`:'')+(r.megj?' · '+esc(r.megj):''),`<span class="${['Szaporulat','Vásárlás'].includes(r.tipus)?'pos':'neg'}">${['Szaporulat','Vásárlás'].includes(r.tipus)?'+':'−'}${nf(r.db)} db</span>`,'allomany'],
+ alom:r=>{const e=alomExp(r),el=n(r.szul)-n(r.elhull);return[`${r.faj||'Alom'}${r.anya?' – '+r.anya:''}`,r['ellés']?`ellett ${hd(pd(r['ellés']))}`+(n(r.elhull)?` · ${nf(r.elhull)} elhullott`:'')+(r.valaszt?` · választás ${hd(pd(r.valaszt))}`:''):e?`fedeztetve ${hd(pd(r.fedez))} · várható ${hd(e)} (${days(e)} nap)`:'',r['ellés']?nf(el)+' élő':'vemhes',fajIk(r.faj)]},
+ keltetes:r=>{const e=kelExp(r),d=e?days(e):null;return[`${r.faj||'Keltetés'} – ${r.mod||''}`,`berakva ${hd(pd(r.berak))} · ${nf(r.tojas)} tojás`+(kelDone(r)?` · ${nf(r.kikelt)} kikelt`:e?` · kelés ${hd(e)}`:''),kelDone(r)?pct(n(r.kikelt),n(r.tojas)):d>0?`még ${d} nap`:'kelés!','kelt']},
+ allatorvos:r=>{const v=varVege(r),d=v?days(v):-1,k=kezNap(r);return[`${r.allat||r.faj||'Kezelés'}: ${r.kezeles||r.ok||''}`,hd(pd(r.datum))+(r.gyogyszer?' · '+esc(r.gyogyszer):'')+(r.adag?' · '+esc(r.adag):'')+(n(r.napok)?` · ${nf(r.napok)} napos kezelés`+(k?` – <b>ma ${k}. nap</b>`:` (vége ${hd(kezVege(r))})`):'')+(d>=0?` · <span class="neg">várakozás még ${d} nap</span>`:'')+(r.penzben?' · pénzügyben':''),n(r.koltseg)?nf(r.koltseg)+' Ft':'','orvos']},
+ feld:r=>{const k=addD(r.datum,r.erleles),d=k&&n(r.erleles)?days(k):null;return[r.termek||'Termék',`${hd(pd(r.datum))} · ${nf(r.menny,2)} kg`+(n(r.tej)?` · ${nf(r.tej)} l tej`:''),d==null?'':d>0?`még ${d} nap`:'kész','feld']},
+ penz:r=>[r.leiras||r.agazat,`${hd(pd(r.datum))} · ${esc(r.agazat)}`,`<span class="${r.tipus==='Kiadás'?'neg':'pos'}">${r.tipus==='Kiadás'?'−':'+'}${nf(r.osszeg)} Ft</span>`,'penz'],
+ dijak:r=>{const p=pd(r.hatarido),d=p?days(p):null;return[r.nev,`${r.ism||'Egyszeri'}`+(p?` · határidő ${hd(p)}`:'')+(r.fizetve?` · utoljára fizetve ${hd(pd(r.fizetve))}`:''),`<span class="${d!=null&&d<=3?'neg':''}">${nf(r.osszeg)} Ft</span>`,'dij']},
+ munka:r=>[r.leiras||r.agazat,`${hd(pd(r.datum))} · ${esc(r.ki)} · ${esc(r.agazat)}`+(n(r.oradij)?` · ${nf(r.oradij)} Ft/ó`:''),nf(r.ora,1)+' ó'+(n(r.oradij)?`<br><span class="mute">${nf(n(r.ora)*n(r.oradij))} Ft</span>`:''),'ora'],
+ kmozg:r=>{const k=D.keszlet.find(x=>x.id===r.tetel);return[`${r.tipus}: ${k?k.nev:'(törölt tétel)'}`,hd(pd(r.datum))+(r.ki?' · '+esc(r.ki):'')+(r.megj?' · '+esc(r.megj):''),`<span class="${r.tipus==='Beérkezés'?'pos':'neg'}">${r.tipus==='Beérkezés'?'+':'−'}${nf(r.menny,2)} ${esc(k?.egys||'')}</span>`,'keszlet']},
+ keszlet:r=>[r.nev,n(r.min)&&n(r.menny)<n(r.min)?'<span class="neg">Fogyóban – minimum '+nf(r.min)+'</span>':'',nf(r.menny,1)+' '+esc(r.egys),'keszlet'],
+ gep:r=>{const d=r.kov?days(pd(r.kov)):null,h=sum(D.geplog.filter(g=>g.gep===r.nev),g=>g.ora);return[r.nev,[n(r.uzemora)?nf(r.uzemora)+' üzemóra':'',h?nf(h,1)+' ó rögzítve':'',r.kov?`szerviz: ${hd(pd(r.kov))}`:''].filter(Boolean).join(' · '),d!=null&&d<=30?'<span class="neg">'+(d<0?'lejárt':d+' nap')+'</span>':'','gep']},
+ geplog:r=>[`${r.gep||'Gép'}: ${r.munka||''}`,`${hd(pd(r.datum))} · ${nf(r.ora,1)} ó`+(n(r.uzemanyag)?` · ${nf(r.uzemanyag,1)} l`:'')+(r.tipus==='Bérmunka'?` · bérmunka${r.ugyfel?': '+esc(r.ugyfel):''}`:''),r.tipus==='Bérmunka'&&n(r.dij)?`<span class="pos">${nf(r.dij)} Ft</span>`:'','uzem'],
+ teendo:r=>{const p=pd(r.hatarido);return[r.cim||r.tipus,`<span class="tag ${r.surg==='Sürgős'?'w':''}">${esc(r.tipus)}</span><span class="tag">${esc(r.allapot||'Teendő')}</span>`+(r.felelos?esc(r.felelos):'')+(p?` · ${hd(p)}`:'')+(r.menny?` · ${esc(r.menny)}`:''),n(r.koltseg)?nf(r.koltseg)+' Ft':'','teendo']},
+ ugyfel:r=>[r.nev||'Vevő',[r.tel,r.email,r.cim].filter(Boolean).map(esc).join(' · '),'','ugyfel']
+};
+function sortRows(m,a){if(m==='teendo')return [...a].sort((x,y)=>((y.surg==='Sürgős')-(x.surg==='Sürgős'))||String(x.hatarido||'9').localeCompare(String(y.hatarido||'9')));const k=M[m].f.find(f=>f[2]==='date')?.[0];return k?[...a].sort((x,y)=>(y[k]||'').localeCompare(x[k]||'')):[...a].sort((x,y)=>String(x.nev||x.kod||x.cim||'').localeCompare(String(y.nev||y.kod||y.cim||''),'hu'))}
+function list(m,lim=100,arr){
+ const a=sortRows(m,arr||D[m]).slice(0,lim);
+ if(!a.length)return `<div class="empty">Még nincs bejegyzés. Az „Új” gombbal adhatsz hozzá.</div>`;
+ return `<div class="list">${a.map(r=>{const[t,s,v,k]=ROW[m](r);return `<button class="row" data-ed="${m}" data-id="${esc(r.id)}"><span class="lft"><span class="ic">${ic(k)}</span><span><span class="t">${esc(t)}</span><br><span class="mute">${s}</span></span></span><span class="v">${v}</span></button>`}).join('')}</div>`;
+}
+const sec=(m,extra='',arr)=>`<section class="sec"><div class="sh"><h2>${ic(M[m].ik)} ${M[m].t}</h2><button class="add" data-new="${m}">${ic('plus')} Új</button></div>${extra}${list(m,100,arr)}</section>`;
+const bars=(rows,max)=>`<div class="bars">${rows.map(([l,v,txt,red])=>`<div class="bar"><span>${esc(l)}</span><i class="${red?'r':''}" style="width:${max?Math.max(2,Math.abs(v)/max*100):0}%"></i><b>${txt}</b></div>`).join('')}</div>`;
+const kpi=(l,v,hot)=>`<div class="kpi ${hot?'hot':''}"><span class="mute">${l}</span><b>${v}</b></div>`;
+const evList=T=>T.length?`<ul class="ev">${T.map(t=>`<li class="${t.w?'w':''}">${ic(t.ik)}<span>${esc(t.t)}</span></li>`).join('')}</ul>`:'<p class="mute">Nincs közeli fontos esemény.</p>';
+
+/* ---------- nézetek ---------- */
 const V={
  attekintes(){
-  const ms=D.fejes.filter(r=>(r.datum||'').startsWith(mo())).reduce((a,r)=>a+milk(r),0);
+  const ms=sum(D.fejes.filter(r=>(r.datum||'').startsWith(mo())),milk),eg=sum(D.tojas.filter(r=>(r.datum||'').startsWith(mo())),r=>r.db);
   const py=D.penz.filter(r=>(r.datum||'').startsWith(yr()));
-  const inc=py.filter(r=>r.tipus!=='Kiadás').reduce((a,r)=>a+n(r.osszeg),0),exp=py.filter(r=>r.tipus==='Kiadás').reduce((a,r)=>a+n(r.osszeg),0);
-  const hrs=D.munka.filter(r=>(r.datum||'').startsWith(yr())).reduce((a,r)=>a+n(r.ora),0);
-  const ag=AG.map(g=>{const net=py.filter(r=>r.agazat===g).reduce((a,r)=>a+(r.tipus==='Kiadás'?-1:1)*n(r.osszeg),0),h=D.munka.filter(r=>r.agazat===g&&(r.datum||'').startsWith(yr())).reduce((a,r)=>a+n(r.ora),0);return{g,net,h}}).filter(x=>x.net||x.h);
+  const inc_=sum(py.filter(r=>r.tipus!=='Kiadás'),r=>r.osszeg),exp=sum(py.filter(r=>r.tipus==='Kiadás'),r=>r.osszeg);
+  const ag=L.agazatok.map(g=>{const net=sum(py.filter(r=>r.agazat===g),r=>(r.tipus==='Kiadás'?-1:1)*n(r.osszeg)),h=sum(D.munka.filter(r=>r.agazat===g&&(r.datum||'').startsWith(yr())),r=>r.ora);return{g,net,h}}).filter(x=>x.net||x.h);
   const mx=Math.max(1,...ag.map(x=>Math.abs(x.net))),mh=Math.max(1,...ag.map(x=>x.h));
-  const last=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);const s=iso(d);return D.fejes.filter(r=>r.datum===s).reduce((a,r)=>a+milk(r),0)});
-  const lm=Math.max(1,...last);
-  const T=[];
-  D.feld.forEach(r=>{const k=addD(r.datum,r.erleles);if(k&&n(r.erleles)){const d=days(k);if(d>=-3&&d<=21)T.push([d,`${r.termek}: érlelés ${d>0?'kész '+d+' nap múlva ('+hd(k)+')':'kész'}`,d<=0])}});
-  D.agyas.forEach(r=>[['palanta','palántanevelés indul'],['kiultet','kiültetés']].forEach(([k,l])=>{const p=pd(r[k]);if(p){const d=days(p);if(d>=-3&&d<=45)T.push([d,`${r.noveny} (${r.kod}): ${l} – ${d>0?d+' nap múlva':d===0?'ma':'esedékes'}`,d<=3])}}));
-  D.alom.forEach(r=>{const e=alomExp(r);if(e){const d=days(e);if(d<=14)T.push([d,`${r.faj} ${r.anya||''}: várható almozás ${d>0?d+' nap múlva ('+hd(e)+')':d===0?'ma':'esedékes'}`,d<=3])}});
-  D.keltetes.forEach(r=>{if(r.kikelt!==''&&r.kikelt!=null)return;const e=kelExp(r),l=addD(r.berak,LAMP[r.faj]||7);if(l){const d=days(l);if(d>=0&&d<=3)T.push([d,`${r.faj} keltetés: lámpázás ${d?d+' nap múlva':'ma'}`,d===0])}if(e){const d=days(e);if(d<=5)T.push([d,`${r.faj} keltetés: kelés ${d>0?d+' nap múlva':d===0?'ma':'esedékes – írd be, hány kelt ki'}`,d<=1])}});
-  D.gep.forEach(r=>{const p=pd(r.kov);if(p){const d=days(p);if(d<=30)T.push([d,`${r.nev}: szerviz ${d<0?'lejárt':d+' nap múlva'}`,d<=7])}});
-  D.keszlet.forEach(r=>{if(n(r.min)&&n(r.menny)<n(r.min))T.push([0,`${r.nev}: fogyóban (${nf(r.menny)} ${r.egys})`,1])});
-  D.etetes.forEach(r=>{const s=stock(r.takarmany);if(s&&n(s.menny)<feedYear(r))T.push([1,`${r.takarmany}: az éves igényből ${nf(feedYear(r)-n(s.menny))} kg hiányzik`,1])});
-  T.sort((a,b)=>a[0]-b[0]);
-  const empty=!Object.values(D).some(a=>a.length);
-  return `${empty?`<section class="sec card"><h2 style="font-size:26px">Üres még a tanya naplója</h2><p>Kezdd az állatokkal és az ágyássorokkal, vagy tölts be mintaadatokat, hogy lásd, hogyan működik. A mintát később egyenként törölheted.</p><button class="add" id="seed">Mintaadatok betöltése</button></section>`:''}
-  <section class="sec"><div class="kpis">
-   <div class="kpi"><span class="mute">Tej ebben a hónapban</span><b>${nf(ms)} l</b></div>
-   <div class="kpi"><span class="mute">Tojás ebben a hónapban</span><b>${nf(D.tojas.filter(r=>(r.datum||'').startsWith(mo())).reduce((a,r)=>a+n(r.db),0))} db</b></div>
-   <div class="kpi"><span class="mute">Állatok összesen</span><b>${nf(D.allat.reduce((a,r)=>a+(n(r.db)||1),0))} db</b></div>
-   <div class="kpi"><span class="mute">Bevétel ${yr()}</span><b>${nf(inc/1000)} e Ft</b></div>
-   <div class="kpi hot"><span class="mute">Kiadás ${yr()}</span><b>${nf(exp/1000)} e Ft</b></div>
-   <div class="kpi"><span class="mute">Munkaóra ${yr()}</span><b>${nf(hrs)} ó</b></div>
-  </div></section>
+  const last=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);const s=iso(d);return sum(D.fejes.filter(r=>r.datum===s),milk)});const lm=Math.max(1,...last);
+  const empty=!GCOLS.some(k=>D[k].length);
+  const mc=GCOLS.reduce((a,k)=>a+D[k].filter(r=>String(r.id).startsWith('minta')).length,0);
+  return `${empty&&!me.beall.mintaRejt?`<section class="sec card banner"><span><b>Üres még a napló.</b> Tölts be mintaadatokat, hogy lásd, hogyan működik – később egy gombbal törölheted.</span><span style="display:flex;gap:6px"><button class="add" id="seed">Mintaadatok betöltése</button><button class="x" id="seedx" aria-label="Bezárás">${ic('x')}</button></span></section>`:''}
+  ${mc?`<section class="sec card banner"><span>Az appban <b>${mc}</b> mintabejegyzés van. A saját adataitokat a törlés nem érinti.</span><button class="del" id="unseed">Mintaadatok törlése</button></section>`:''}
+  <section class="sec card"><h2>${ic('bell')} Fontos események</h2>${evList(events().slice(0,14))}</section>
+  <section class="sec"><div class="kpis">${kpi('Tej ebben a hónapban',nf(ms)+' l')}${kpi('Tojás ebben a hónapban',nf(eg)+' db')}${kpi('Állatok összesen',nf(sum(D.allat,r=>n(r.db)||1))+' db')}${kpi('Bevétel '+yr(),nf(inc_/1000)+' e Ft')}${kpi('Kiadás '+yr(),nf(exp/1000)+' e Ft',1)}</div></section>
   <div class="grid2">
-   <section class="card"><h2 style="font-size:24px">Teendők</h2><p class="mute">Érlelés, palánták, szerviz, készlet – a következő hetekből</p>${T.length?`<ul class="todo">${T.slice(0,10).map(t=>`<li class="${t[2]?'w':''}">${esc(t[1])}</li>`).join('')}</ul>`:'<p class="mute">Nincs közeli teendő.</p>'}</section>
-   <section class="card"><h2 style="font-size:24px">Napi tej, utolsó 14 nap</h2><p class="mute">Legjobb nap: ${nf(Math.max(...last),1)} l</p><div class="spark">${last.map(v=>`<i style="height:${v/lm*100}%" title="${nf(v,1)} l"></i>`).join('')}</div></section>
+   <section class="card"><h2>${ic('tej')} Napi tej, utolsó 14 nap</h2><p class="mute">Legjobb nap: ${nf(Math.max(...last),1)} l</p><div class="spark">${last.map(v=>`<i style="height:${v/lm*100}%" title="${nf(v,1)} l"></i>`).join('')}</div></section>
+   <section class="card"><h2>${ic('penz')} Melyik ágazat viszi el a pénzt?</h2><p class="mute">Bevétel mínusz kiadás, ${yr()}</p>${ag.length?bars(ag.map(x=>[x.g,x.net,(x.net<0?'−':'')+nf(Math.abs(x.net))+' Ft',x.net<0]),mx):'<p class="mute">Rögzíts pénzmozgást ágazattal.</p>'}</section>
   </div>
-  <section class="sec card"><h2 style="font-size:24px">Melyik ágazat viszi el a pénzt?</h2><p class="mute">Bevétel mínusz kiadás, ${yr()}</p>${ag.length?bars(ag.map(x=>[x.g,x.net,(x.net<0?'−':'')+nf(Math.abs(x.net))+' Ft',x.net<0]),mx):'<p class="mute">Rögzíts pénzmozgást ágazattal.</p>'}</section>
-  <section class="sec card"><h2 style="font-size:24px">Hová folyik az idő?</h2><p class="mute">Munkaórák ágazatonként, és mennyit hozott egy óra</p>${ag.length?bars(ag.map(x=>[x.g,x.h,nf(x.h)+' ó'+(x.h?` · ${nf(x.net/x.h)} Ft/ó`:'')]),mh):'<p class="mute">Rögzíts munkaórát ágazattal.</p>'}</section>`;
+  <section class="sec card"><h2>${ic('ora')} Hová folyik az idő?</h2><p class="mute">Munkaórák ágazatonként, és mennyit hozott egy óra</p>${ag.length?bars(ag.map(x=>[x.g,x.h,nf(x.h)+' ó'+(x.h?` · ${nf(x.net/x.h)} Ft/ó`:'')]),mh):'<p class="mute">Rögzíts munkaórát ágazattal.</p>'}</section>`;
  },
  terep(){
-  const t=D.fejes.filter(r=>r.datum===today()).reduce((a,r)=>a+milk(r),0);
-  return `<section class="sec"><div class="sh"><h2>Terep mód</h2><span class="mute">Ma eddig ${nf(t,1)} l tej</span></div>
-  <div class="big"><button data-new="tojas">+ Tojás</button><button data-new="alom">+ Almozás</button><button data-new="keltetes">+ Keltetés</button><button data-new="fejes">+ Fejés</button><button data-new="munka">+ Munkaóra</button><button data-new="feld">+ Feldolgozás</button><button data-new="penz" data-pre="Bevétel">+ Bevétel</button><button class="r" data-new="penz" data-pre="Kiadás">+ Kiadás</button><button data-new="keszlet">+ Készlet</button></div></section>
-  <section class="sec"><h2 style="font-size:24px;margin-bottom:10px">Mai bejegyzések</h2>${list('fejes',6)}</section>`;
+  const t=sum(D.fejes.filter(r=>r.datum===today()),milk),e=sum(D.tojas.filter(r=>r.datum===today()),r=>r.db);
+  const bs=(me.beall.terep||BDEF.terep).filter(k=>TB[k]);
+  return `<section class="sec"><div class="sh"><h2>${ic('bolt')} Terep mód</h2><span class="mute">Ma: ${nf(t,1)} l tej · ${nf(e)} tojás</span></div>
+  <div class="big">${bs.map(k=>`<button class="${TB[k][3]?'r':''}" data-tb="${k}">${ic(TB[k][1])}<span>+ ${TB[k][0]}</span></button>`).join('')}</div>
+  <p class="mute">A gombokat a Beállításokban választhatod ki és rendezheted.${me.beall.ebren?' A képernyő ezen az oldalon ébren marad.':''}</p></section>
+  <section class="sec card"><h2>${ic('bell')} Mai teendők</h2>${evList(events().filter(x=>x.d<=1).slice(0,8))}</section>`;
  },
  allat(){
-  const tot=D.etetes.reduce((a,r)=>a+feedYear(r),0),cost=D.etetes.reduce((a,r)=>a+feedYear(r)*n(r.ar),0);
   const g={};D.allat.forEach(a=>{const f=a.faj||'Egyéb';g[f]=(g[f]||0)+(n(a.db)||1)});const gs=Object.entries(g).sort((a,b)=>b[1]-a[1]);
-  const em=D.tojas.filter(r=>(r.datum||'').startsWith(mo())).reduce((a,r)=>a+n(r.db),0);
-  return sec('allat',gs.length?`<div class="kpis" style="margin-bottom:10px">${gs.map(([f,c])=>`<div class="kpi"><span class="mute">${esc(f)}</span><b>${nf(c)} db</b></div>`).join('')}</div>`:'')+sec('tojas',`<p class="mute">Ebben a hónapban eddig ${nf(em)} tojás</p>`)+sec('fejes',`<p class="mute">Kecskéknél egyenként vagy az egész állományra</p>`)+sec('etetes',D.etetes.length?`<div class="kpis" style="margin-bottom:10px"><div class="kpi"><span class="mute">Éves takarmányigény</span><b>${nf(tot/1000,1)} t</b></div><div class="kpi"><span class="mute">Becsült költség</span><b>${nf(cost/1000)} e Ft</b></div></div><p class="mute">Ha a takarmány neve egyezik egy készlettétellel, a hiányt az Áttekintés jelzi.</p>`:'');
+  const tot=sum(D.etetes,feedYear),cost=sum(D.etetes,r=>feedYear(r)*n(r.ar));
+  return sec('allat',gs.length?`<div class="kpis" style="margin-bottom:10px">${gs.map(([f,c])=>kpi(ic(fajIk(f))+' '+esc(f),nf(c)+' db')).join('')}</div>`:'')
+   +sec('tojas',`<p class="mute">Ebben a hónapban: ${nf(sum(D.tojas.filter(r=>(r.datum||'').startsWith(mo())),r=>r.db))} tojás</p>`)
+   +sec('fejes',`<p class="mute">Ebben a hónapban: ${L.fajok.filter(f=>f.fejheto).map(f=>`${esc(f.nev)} ${nf(sum(D.fejes.filter(r=>(r.faj||'Kecske')===f.nev&&(r.datum||'').startsWith(mo())),milk),1)} l`).join(' · ')}</p>`)
+   +sec('etetes',D.etetes.length?`<div class="kpis" style="margin-bottom:10px">${kpi('Éves takarmányigény',nf(tot/1000,1)+' t')}${kpi('Becsült költség',nf(cost/1000)+' e Ft')}</div>`:'');
  },
+ allomany(){
+  const y=D.allomany.filter(r=>(r.datum||'').startsWith(yr()));
+  const fl=[...new Set([...D.allat.map(a=>a.faj),...y.map(r=>r.faj)].filter(Boolean))];
+  const rows=fl.map(f=>{const db=sum(D.allat.filter(a=>a.faj===f),a=>n(a.db)||1),z=y.filter(r=>r.faj===f),p=t=>sum(z.filter(r=>r.tipus===t),r=>r.db);return{f,db,sz:p('Szaporulat'),v:p('Vásárlás'),e:p('Eladás'),va:p('Vágás'),h:p('Elhullás')}}).sort((a,b)=>b.db-a.db);
+  return `<section class="sec"><div class="sh"><h2>${ic('allomany')} Állomány</h2><button class="add" data-new="allomany">${ic('plus')} Változás</button></div>
+  ${rows.length?`<div class="list">${rows.map(r=>`<div class="row"><span class="lft"><span class="ic">${ic(fajIk(r.f))}</span><span><span class="t">${esc(r.f)}</span><br><span class="mute">${yr()}: +${nf(r.sz)} szaporulat · +${nf(r.v)} vétel · −${nf(r.e)} eladás · −${nf(r.va)} vágás · −${nf(r.h)} elhullás</span></span></span><span class="v">${nf(r.db)} db</span></div>`).join('')}</div>`:'<div class="empty">Még nincs állat felvéve.</div>'}
+  <p class="mute">Ha egy változásnál kiválasztod a csoportot, annak darabszáma magától frissül.</p></section>`+sec('allomany','',D.allomany);
+ },
+ alom(){
+  const a=D.alom.filter(r=>r['ellés']),sz=sum(a,r=>r.szul),el=sum(a,r=>r.elhull),v=D.alom.filter(r=>!r['ellés']&&r.fedez).length;
+  return sec('alom',`<div class="kpis" style="margin-bottom:10px">${kpi('Vemhes most',nf(v))}${kpi('Született összesen',nf(sz))}${kpi('Átlag alomméret',a.length?nf(sz/a.length,1):'–')}${kpi('Elhullás',pct(el,sz),1)}</div><p class="mute">A várható ellést a fedeztetésből számolja, fajonként a Beállítások → Listák alatt megadott vemhességi idővel (${L.fajok.filter(f=>f.vem).map(f=>`${esc(f.nev)} ${f.vem}`).join(', ')} nap).</p>`);
+ },
+ keltetes(){
+  const k=D.keltetes.filter(kelDone),t=sum(k,r=>r.tojas),h=sum(k,r=>r.kikelt),tt=sum(k,r=>r.termeketlen);
+  const fr=[...new Set(k.map(r=>r.faj))].map(f=>{const z=k.filter(r=>r.faj===f),a=sum(z,r=>r.tojas),b=sum(z,r=>r.kikelt);return[f,a?b/a*100:0,pct(b,a)+` (${nf(b)}/${nf(a)})`]});
+  return sec('keltetes',`<div class="kpis" style="margin-bottom:10px">${kpi('Keltetőben most',nf(D.keltetes.length-k.length))}${kpi('Kikelt összesen',nf(h))}${kpi('Kelési ráta',pct(h,t))}${kpi('Termékenység',t?pct(t-tt,t):'–')}${kpi('Kelés a termékenyekből',pct(h,t-tt))}</div>${fr.length?`<div class="card" style="margin-bottom:10px"><h3 style="font-size:1.2rem;margin-bottom:8px">Kelési ráta fajonként</h3>${bars(fr,100)}</div>`:''}<p class="mute">Keltetési idők: ${L.fajok.filter(f=>f.kel).map(f=>`${esc(f.nev)} ${f.kel}`).join(', ')} nap (Beállítások → Listák).</p>`);
+ },
+ allatorvos(){const y=D.allatorvos.filter(r=>(r.datum||'').startsWith(yr())),akt=D.allatorvos.filter(r=>kezNap(r));return sec('allatorvos',`${akt.length?`<div class="card" style="margin-bottom:10px"><h3 style="font-size:1.2rem;margin-bottom:6px">${ic('bell')} Folyamatban lévő kezelések</h3><ul class="ev">${akt.map(r=>`<li class="w">${ic('orvos')}<span><b>${esc(r.allat||r.faj)}</b>: ${esc(r.gyogyszer||r.kezeles||'')}${r.adag?', '+esc(r.adag):''}${r.idopont?' ('+esc(r.idopont)+')':''} – ${kezNap(r)}/${nf(r.napok)}. nap</span></li>`).join('')}</ul></div>`:''}<div class="kpis" style="margin-bottom:10px">${kpi('Állatorvosi költség '+yr(),nf(sum(y,r=>r.koltseg))+' Ft',1)}${kpi('Kezelések '+yr(),nf(y.length))}</div><p class="mute">Ha megadod a kezelés időtartamát, a kezelés minden napján emlékeztetőt kapsz a főoldalon (és telefonon, ha be van kapcsolva).</p>`)},
  kert(){
   const s=D.agyas.reduce((a,r)=>{const c=bedCalc(r);a.b+=n(r.db);a.m2+=c.m2;a.p+=c.pal;a.kg+=c.kg;a.g+=n(r.magg);return a},{b:0,m2:0,p:0,kg:0,g:0});
   const a=[...D.agyas].sort((x,y)=>(x.kod||'').localeCompare(y.kod||''));
-  return `<section class="sec"><div class="sh"><h2>Kerttervező</h2><button class="add" data-new="agyas">+ Új ágyássor</button></div>
-  <div class="kpis" style="margin-bottom:12px"><div class="kpi"><span class="mute">Ágyások</span><b>${nf(s.b)}</b></div><div class="kpi"><span class="mute">Terület</span><b>${nf(s.m2)} m²</b></div><div class="kpi"><span class="mute">Palánta / tő</span><b>${nf(s.p)} db</b></div><div class="kpi"><span class="mute">Várható termés</span><b>${nf(s.kg)} kg</b></div>${s.g?`<div class="kpi"><span class="mute">Vetőmag</span><b>${nf(s.g)} g</b></div>`:''}</div>
-  ${a.length?`<div class="list">${a.map(r=>{const c=bedCalc(r);return `<button class="bed" data-ed="agyas" data-id="${esc(r.id)}"><div class="top"><span class="code">${esc(r.kod||'–')}</span><span class="tag">${nf(r.db)} ágyás (${nf(r.hossz,1)} m)</span>${r.terulet?`<span class="mute">${esc(r.terulet)}</span>`:''}</div><h3>${esc(r.noveny||'Növény')}</h3><div class="mute">${esc(r.fajtak)}</div><div class="blocks">${[...Array(Math.min(60,n(r.db)))].map((_,i)=>`<span>${i+1}</span>`).join('')}</div><div class="facts"><span><b>${nf(c.m2)}</b> m²</span><span><b>${nf(c.pal)}</b> db</span><span><b>${nf(c.kg)}</b> kg</span>${r.palanta?`<span>palánta: <b>${hd(pd(r.palanta))}</b></span>`:''}${r.kiultet?`<span>kiültetés: <b>${hd(pd(r.kiultet))}</b></span>`:''}</div></button>`}).join('')}</div>`:'<div class="empty">Még nincs ágyássor. Adj meg egy kódot, növényt, ágyásszámot és hosszt – a terület, a palántaigény és a várható termés magától kijön.</div>'}</section>`;
+  return `<section class="sec"><div class="sh"><h2>${ic('kert')} Kerttervező</h2><button class="add" data-new="agyas">${ic('plus')} Új ágyássor</button></div>
+  <div class="kpis" style="margin-bottom:12px">${kpi('Ágyások',nf(s.b))}${kpi('Terület',nf(s.m2)+' m²')}${kpi('Palánta / tő',nf(s.p)+' db')}${kpi('Várható termés',nf(s.kg)+' kg')}${s.g?kpi('Vetőmag',nf(s.g)+' g'):''}</div>
+  ${a.length?`<div class="list">${a.map(r=>{const c=bedCalc(r);return `<button class="bed" data-ed="agyas" data-id="${esc(r.id)}"><div class="top"><span class="code">${esc(r.kod||'–')}</span><span class="tag">${nf(r.db)} ágyás (${nf(r.hossz,1)} m)</span>${r.terulet?`<span class="mute">${esc(r.terulet)}</span>`:''}</div><h3>${esc(r.noveny||'Növény')}</h3><div class="mute">${esc(r.fajtak)}</div><div class="blocks">${[...Array(Math.min(60,n(r.db)))].map((_,i)=>`<span>${i+1}</span>`).join('')}</div><div class="facts"><span><b>${nf(c.m2)}</b> m²</span><span><b>${nf(c.pal)}</b> db</span><span><b>${nf(c.kg)}</b> kg</span>${r.palanta?`<span>palánta: <b>${hd(pd(r.palanta))}</b></span>`:''}${r.kiultet?`<span>kiültetés: <b>${hd(pd(r.kiultet))}</b></span>`:''}</div></button>`}).join('')}</div>`:'<div class="empty">Még nincs ágyássor.</div>'}</section>`;
  },
- alom(){
-  const a=D.alom.filter(r=>r['ellés']),sz=a.reduce((x,r)=>x+n(r.szul),0),el=a.reduce((x,r)=>x+n(r.elhull),0),v=D.alom.filter(r=>!r['ellés']&&r.fedez).length;
-  return sec('alom',`<div class="kpis" style="margin-bottom:10px"><div class="kpi"><span class="mute">Vemhes most</span><b>${nf(v)}</b></div><div class="kpi"><span class="mute">Született összesen</span><b>${nf(sz)}</b></div><div class="kpi"><span class="mute">Átlag alomméret</span><b>${a.length?nf(sz/a.length,1):'–'}</b></div><div class="kpi hot"><span class="mute">Elhullás</span><b>${pct(el,sz)}</b></div></div><p class="mute">Fedeztetésből a várható almozást magától számolja: nyúl 31, disznó 114, kecske 150 nap.</p>`);
+ feld:()=>sec('feld',`<p class="mute">A termékek listáját és az alapértelmezett érlelési időket a Beállítások → Listák alatt szerkesztheted.</p>`),
+ ertekesites(){
+  const open=D.rendeles.filter(r=>!r.torolt).sort((a,b)=>(b.ido||'').localeCompare(a.ido||''));
+  const del_=D.rendeles.filter(r=>r.torolt).sort((a,b)=>(b.toroltIdo||'').localeCompare(a.toroltIdo||''));
+  const pack={};open.filter(r=>!r.kesz).forEach(r=>(r.tetelek||[]).forEach(t=>{const k=t.nev+'|'+t.egyseg;pack[k]=(pack[k]||0)+n(t.menny)}));
+  const prods=[...D.termek].sort((a,b)=>(a.kat||'').localeCompare(b.kat||'','hu')||(a.nev||'').localeCompare(b.nev||'','hu'));
+  return `${isG()&&Object.keys(pack).length?`<section class="sec card"><h2>${ic('keszlet')} Csomagolni kell</h2><p class="mute">A még nem kész rendelések összesítve</p><div class="list">${Object.entries(pack).map(([k,v])=>{const[nv,eg]=k.split('|');return `<div class="row"><span class="t">${esc(nv)}</span><span class="v">${nf(v,2)} ${esc(eg)}</span></div>`}).join('')}</div>${(()=>{const c=Object.entries(csomagOpen());return c.length?`<h3 style="font-size:1.15rem;margin:14px 0 6px">Csomagolóanyag hozzá</h3><div class="list">${c.map(([nv,q])=>{const s=stock(nv),hi=s&&n(s.menny)<q;return `<div class="row"><span><span class="t">${esc(nv)}</span><br><span class="mute ${hi?'neg':''}">${s?`készleten: ${nf(s.menny)} ${esc(s.egys||'')}${hi?' – kevés!':''}`:'nincs a készletben'}</span></span><span class="v">${nf(q)} db</span></div>`}).join('')}</div>`:''})()}</section>`:''}
+  <section class="sec"><div class="sh"><h2>${ic('kosar')} Termékek</h2>${isG()?`<button class="add" data-new="termek">${ic('plus')} Új termék</button>`:''}</div>
+  ${prods.length?`<div class="prods">${prods.map(p=>{const k=kat(p.kat);return `<button class="prod ${n(p.elerheto)<=0?'zero':''}" ${isG()?`data-ed="termek" data-id="${esc(p.id)}"`:'tabindex="-1"'}><span class="k">${ic(katIk(p.kat))} ${esc(p.kat)}</span><span class="t" style="font-weight:600">${esc(p.nev)}</span><b>${nf(p.elerheto,2)} ${esc(k.egyseg)}</b><span class="mute">${nf(p.ar)} Ft/${esc(k.arEgyseg)}</span></button>`}).join('')}</div>`:'<div class="empty">Még nincs eladó termék.'+(isG()?' Az „Új termék” gombbal adhatsz hozzá.':'')+'</div>'}</section>
+  <section class="sec"><div class="sh"><h2>${ic('lista')} Rendelések</h2><button class="add" id="ujrend">${ic('plus')} Új rendelés</button></div>
+  ${open.length?`<div class="list">${open.map(r=>`<button class="row" data-rend="${esc(r.id)}"><span class="lft"><span class="ic">${ic('ugyfel')}</span><span><span class="t">${esc(r.ugyfelNev||'Vevő')}</span><br><span class="mute">${hdt(r.ido)} · ${(r.tetelek||[]).map(t=>`${esc(t.nev)} ${nf(t.menny,2)} ${esc(t.egyseg)}`).join(', ')}</span><br>${r.kesz?'<span class="tag">Kész</span>':'<span class="tag w">Előkészítésre vár</span>'}${r.modositva?'<span class="tag w">Módosítva</span>':''}${r.penzben?'<span class="tag">Pénzügyben</span>':''}</span></span><span class="v">${nf(rendOssz(r))} Ft</span></button>`).join('')}</div>`:'<div class="empty">Még nincs rendelés.</div>'}</section>
+  ${isG()&&del_.length?`<section class="sec"><details><summary>${ic('x')} Törölt rendelések (${del_.length})</summary><div class="list">${del_.map(r=>`<button class="row" data-rend="${esc(r.id)}"><span><span class="t">${esc(r.ugyfelNev||'Vevő')}</span><br><span class="mute">törölte ${esc(r.toroltKi||'')}, ${hdt(r.toroltIdo)} · ${(r.tetelek||[]).map(t=>`${esc(t.nev)} ${nf(t.menny,2)} ${esc(t.egyseg)}`).join(', ')}</span></span><span class="v">${nf(rendOssz(r))} Ft</span></button>`).join('')}</div></details></section>`:''}`;
  },
- keltetes(){
-  const k=D.keltetes.filter(r=>r.kikelt!==''&&r.kikelt!=null),t=k.reduce((x,r)=>x+n(r.tojas),0),h=k.reduce((x,r)=>x+n(r.kikelt),0),tt=k.reduce((x,r)=>x+n(r.termeketlen),0);
-  const fr=[...new Set(k.map(r=>r.faj))].map(f=>{const z=k.filter(r=>r.faj===f),a=z.reduce((x,r)=>x+n(r.tojas),0),b=z.reduce((x,r)=>x+n(r.kikelt),0);return[f,a?b/a*100:0,pct(b,a)+` (${nf(b)}/${nf(a)})`]});
-  return sec('keltetes',`<div class="kpis" style="margin-bottom:10px"><div class="kpi"><span class="mute">Keltetőben most</span><b>${nf(D.keltetes.length-k.length)}</b></div><div class="kpi"><span class="mute">Kikelt összesen</span><b>${nf(h)}</b></div><div class="kpi"><span class="mute">Kelési ráta</span><b>${pct(h,t)}</b></div><div class="kpi"><span class="mute">Termékenység</span><b>${t?pct(t-tt,t):'–'}</b></div><div class="kpi"><span class="mute">Kelés a termékenyekből</span><b>${pct(h,t-tt)}</b></div></div>${fr.length?`<div class="card" style="margin-bottom:10px"><h3 style="font-size:20px;margin-bottom:8px">Kelési ráta fajonként</h3>${bars(fr,100)}</div>`:''}<p class="mute">Keltetési idő: tyúk 21, kacsa 28, fürj 17, galamb 18 nap. A lámpázás napját és a várható kelést az Áttekintés jelzi.</p>`);
- },
- feld:()=>sec('feld'),
+ ugyfelek:()=>sec('ugyfel',`<p class="mute">Vevők és megrendelők elérhetőségei. Koppints egy névre a szerkesztéshez.</p>`),
  penz(){
   const py=D.penz.filter(r=>(r.datum||'').startsWith(yr()));
-  const inc=py.filter(r=>r.tipus!=='Kiadás').reduce((a,r)=>a+n(r.osszeg),0),exp=py.filter(r=>r.tipus==='Kiadás').reduce((a,r)=>a+n(r.osszeg),0);
-  return sec('penz',`<div class="kpis" style="margin-bottom:10px"><div class="kpi"><span class="mute">Bevétel ${yr()}</span><b>${nf(inc)} Ft</b></div><div class="kpi hot"><span class="mute">Kiadás ${yr()}</span><b>${nf(exp)} Ft</b></div><div class="kpi"><span class="mute">Eredmény</span><b class="${inc-exp<0?'neg':''}">${nf(inc-exp)} Ft</b></div></div>`);
+  const inc_=sum(py.filter(r=>r.tipus!=='Kiadás'),r=>r.osszeg),exp=sum(py.filter(r=>r.tipus==='Kiadás'),r=>r.osszeg);
+  const mv=sum(D.munka.filter(r=>(r.datum||'').startsWith(yr())),munkaErt);
+  return sec('penz',`<div class="kpis" style="margin-bottom:10px">${kpi('Bevétel '+yr(),nf(inc_)+' Ft')}${kpi('Kiadás '+yr(),nf(exp)+' Ft',1)}${kpi('Eredmény',`<span class="${inc_-exp<0?'neg':''}">${nf(inc_-exp)} Ft</span>`)}</div>${mv?`<div class="kpis" style="margin-bottom:10px">${kpi('Munkaérték '+yr()+' (nem pénzmozgás)',nf(mv)+' Ft')}${kpi('Eredmény munkaértékkel',`<span class="${inc_-exp-mv<0?'neg':''}">${nf(inc_-exp-mv)} Ft</span>`)}</div>`:''}`)+onkoltseg();
  },
- munka:()=>sec('munka'),keszlet:()=>sec('keszlet'),gep:()=>sec('gep')
+ dijak:()=>sec('dijak',`<p class="mute">Rendszeres és egyszeri befizetések. A „Befizetve” gombbal rögzítheted, ismétlődőnél a következő határidő magától beáll.</p>`),
+ munka(){
+  const per=me._mper||'ev',since=per==='ev'?yr()+'-01-01':per==='ho'?mo()+'-01':'0000',a=D.munka.filter(r=>(r.datum||'')>=since);
+  const p={};a.forEach(r=>{const k=r.ki||'–';p[k]=p[k]||{h:0,v:0};p[k].h+=n(r.ora);p[k].v+=munkaErt(r)});
+  const ps=Object.entries(p).sort((x,y)=>y[1].v-x[1].v||y[1].h-x[1].h);
+  return sec('munka',`<div class="seg" style="margin-bottom:10px">${[['ho','Ez a hónap'],['ev','Idei év'],['all','Összes']].map(([v,l])=>`<button class="${per===v?'on':''}" data-mper="${v}">${l}</button>`).join('')}</div>
+  <div class="kpis" style="margin-bottom:10px">${kpi('Munkaóra összesen',nf(sum(a,r=>r.ora),1)+' ó')}${kpi('Munkaérték összesen',nf(sum(a,munkaErt))+' Ft')}</div>
+  ${ps.length?`<div class="card" style="margin-bottom:10px"><h3 style="font-size:1.2rem;margin-bottom:8px">Személyenként</h3><div class="list">${ps.map(([k,v])=>`<div class="row"><span><span class="t">${esc(k)}</span><br><span class="mute">${nf(v.h,1)} óra${v.h&&v.v?` · átlag ${nf(v.v/v.h)} Ft/ó`:''}</span></span><span class="v">${nf(v.v)} Ft</span></div>`).join('')}</div></div>`:''}
+  <p class="mute">A munkaérték (óra × óradíj) nem pénzmozgás, ezért a Pénzügyben és az önköltségnél külön sorban szerepel. Az óradíjat a név alapján a legutóbbi bejegyzésből magától kitölti.</p>`);
+ },
+ keszlet(){const need=csomagOpen(),cs=L.csomag.map(c=>{const s=stock(c.nev);return{c,s,q:need[c.nev]||0}});
+  const csHtml=`<section class="sec card"><h2>${ic('keszlet')} Csomagolóanyagok</h2><p class="mute">Készlet és a nyitott rendelésekhez szükséges mennyiség. Rendelés „Kész” jelölésekor magától levonódik. A listát és a termékenkénti szükségletet a Beállítások → Listák alatt szerkesztheted.</p><div class="list">${cs.map(({c,s,q})=>`<button class="row" ${s?`data-ed="keszlet" data-id="${esc(s.id)}"`:''}><span><span class="t">${esc(c.nev)}</span><br><span class="mute ${s&&n(s.menny)<q?'neg':''}">${q?`nyitott rendelésekhez: ${nf(q)} ${esc(c.egys||'db')}`:'nincs nyitott igény'}${s&&n(s.menny)<q?' – kevés!':''}</span></span><span class="v">${s?nf(s.menny)+' '+esc(s.egys||''):'<span class="mute">nincs felvéve</span>'}</span></button>`).join('')}</div></section>`;
+  const y=D.kmozg.filter(r=>r.tipus==='Saját felhasználás'&&(r.datum||'').startsWith(mo()));const by={};y.forEach(r=>{const k=D.keszlet.find(x=>x.id===r.tetel);if(k){const key=k.nev+'|'+(k.egys||'');by[key]=(by[key]||0)+n(r.menny)}});
+  return csHtml+sec('keszlet')+sec('kmozg',`${Object.keys(by).length?`<div class="kpis" style="margin-bottom:10px">${Object.entries(by).map(([k,v])=>{const[a,b]=k.split('|');return kpi('Saját felhasználás, e hónap: '+esc(a),nf(v,2)+' '+esc(b))}).join('')}</div>`:''}<p class="mute">A saját felhasználás és a selejt csökkenti, a beérkezés növeli a tétel mennyiségét.</p>`);},
+ gep(){
+  const gs=D.gep.map(g=>{const z=D.geplog.filter(r=>r.gep===g.nev),h=sum(z,r=>r.ora),l=sum(z,r=>r.uzemanyag),b=sum(z.filter(r=>r.tipus==='Bérmunka'),r=>r.dij);return{g:g.nev,h,l,b}}).filter(x=>x.h||x.l||x.b);
+  return sec('gep')+sec('geplog',gs.length?`<div class="kpis" style="margin-bottom:10px">${gs.map(x=>kpi(ic('gep')+' '+esc(x.g),`${nf(x.h,1)} ó`)+'').join('')}</div><div class="list" style="margin-bottom:10px">${gs.map(x=>`<div class="row"><span><span class="t">${esc(x.g)}</span><br><span class="mute">${nf(x.l,1)} l üzemanyag${x.h?` · ${nf(x.l/x.h,2)} l/óra`:''}</span></span><span class="v pos">${x.b?nf(x.b)+' Ft bérmunka':''}</span></div>`).join('')}</div>`:'',D.geplog);
+ },
+ teendo(){
+  const a=D.teendo,o=a.filter(r=>r.allapot!=='Kész'),k=a.filter(r=>r.allapot==='Kész');
+  return ['Karbantartás','Fejlesztés','Igény'].map(t=>`<section class="sec"><div class="sh"><h2>${ic(t==='Igény'?'keszlet':t==='Fejlesztés'?'plus':'teendo')} ${t==='Igény'?'Igények (beszerzés)':t}</h2><button class="add" data-new="teendo" data-pre="${t}">${ic('plus')} Új</button></div>${list('teendo',100,o.filter(r=>r.tipus===t).sort((x,y)=>(y.surg==='Sürgős')-(x.surg==='Sürgős')))}</section>`).join('')
+   +(k.length?`<section class="sec"><details><summary>${ic('check')} Kész (${k.length})</summary>${list('teendo',100,k)}</details></section>`:'');
+ },
+ uzenetek(){
+  const v=MSG.filter(msgVis),u=new Set(unread().map(m=>m.id));
+  if(u.size)setTimeout(()=>{setDoc(doc(fs,'felhasznalok',me.uid),{olvasva:now(),popup:now()},{merge:true}).catch(()=>{})},1500);
+  return `<section class="sec"><div class="sh"><h2>${ic('mail')} Üzenetek</h2><button class="add" id="ujmsg">${ic('plus')} Új üzenet</button></div>
+  ${v.length?`<div class="list">${v.map(m=>`<article class="msg ${u.has(m.id)?'uj':''}"><div class="sh" style="margin:0"><span><b>${esc(m.szerzoNev||'')}</b> <span class="mute">→ ${esc(m.cimzettNev||'')}</span></span><span class="mute">${hdt(m.ido)}${m.szerzo===me.uid?` <button class="x" data-delmsg="${esc(m.id)}" aria-label="Törlés">${ic('x')}</button>`:''}</span></div><p>${esc(m.szoveg)}</p></article>`).join('')}</div>`:'<div class="empty">Még nincs üzenet.</div>'}</section>`;
+ },
+ beallitas(){
+  const b=me.beall,mc=GCOLS.reduce((a,k)=>a+D[k].filter(r=>String(r.id).startsWith('minta')).length,0);
+  const tbs=[...(b.terep||[]).filter(k=>TB[k]),...Object.keys(TB).filter(k=>!(b.terep||[]).includes(k))];
+  return `<section class="sec card"><h2>${ic('ugyfel')} Fiók</h2>
+   <p class="mute">${esc(me.email)} · rang: <b>${isG()?'Gazda':'Ügyintéző'}</b></p>
+   <label class="mute" style="display:grid;gap:4px">Neved (ez látszik az üzeneteknél)<input id="snev" value="${esc(me.nev)}" style="min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink)"></label>
+   <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" id="pw">${ic('kulcs')} Jelszócsere</button><button class="ghost" id="kilep">${ic('ki')} Kilépés</button></p></section>
+  <section class="sec card"><h2>${ic('beall')} Megjelenés</h2>
+   <p class="mute">Betűméret</p><div class="seg">${[[14,'Kicsi'],[16,'Normál'],[18,'Nagy'],[21,'Extra nagy']].map(([v,l])=>`<button class="${b.fs==v?'on':''}" data-fs="${v}">${l}</button>`).join('')}</div>
+   <p class="mute">Téma</p><div class="skins">${SKINS.map(([k,l,c])=>`<button class="skin ${b.skin===k?'on':''}" data-skin="${k}"><span class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${l}</button>`).join('')}</div>
+   <label class="chk"><input type="checkbox" id="kontr" ${b.kontraszt?'checked':''}> Nagy gombok és erős kontraszt</label></section>
+  <section class="sec card"><h2>${ic('bolt')} Használat</h2>
+   <label class="mute" style="display:grid;gap:4px">Induláskor megnyíló menüpont<select id="sstart" style="min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink)"><option value="">Alapértelmezett</option>${MENU.filter(x=>allowed(x[0])).map(x=>`<option value="${x[0]}" ${b.start===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></label>
+   ${isG()?`<label class="chk"><input type="checkbox" id="ebren" ${b.ebren?'checked':''}> Képernyő ébren tartása Terep módban</label>
+   <p class="mute">Terep mód gombjai (pipáld be, amit látni szeretnél, a nyilakkal rendezheted)</p>
+   <div>${tbs.map((k,i)=>`<div class="trow"><label class="chk"><input type="checkbox" data-tbk="${k}" ${(b.terep||[]).includes(k)?'checked':''}> ${ic(TB[k][1])} ${TB[k][0]}</label><span><button class="ghost" data-tbu="${k}" aria-label="Fel" ${i===0?'disabled':''}>${ic('fel')}</button><button class="ghost" data-tbd="${k}" aria-label="Le">${ic('le2')}</button></span></div>`).join('')}</div>`:''}</section>
+  <section class="sec card"><h2>${ic('bell')} Értesítések a telefonra</h2><p class="mute">Ezen az eszközön kapsz értesítést a fontos eseményekről és az új üzenetekről. iPhone-on előbb tedd az appot a kezdőképernyőre.</p><button class="pri" id="push">${ic('bell')} Értesítések bekapcsolása</button></section>
+  ${isG()?`<section class="sec card"><h2>${ic('lista')} Listák szerkesztése</h2><p class="mute">Ami itt szerepel, az jelenik meg a legördülő menükben.</p><div style="display:flex;gap:8px;flex-wrap:wrap">${Object.entries(LSPEC).map(([k,s])=>`<button class="ghost" data-lst="${k}">${s.t}</button>`).join('')}</div></section>
+  <section class="sec card"><h2>${ic('users')} Felhasználók</h2>${usersHtml()}<p class="mute">Új tag felvétele: Firebase → Authentication → Add user, majd Firestore → rangok gyűjtemény → új dokumentum az e-mail-címmel (lásd útmutató).</p></section>
+  <section class="sec card"><h2>${ic('naplo')} Változásnapló és mentés</h2><p style="display:flex;gap:8px;flex-wrap:wrap"><a class="ghost" href="#naplo" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none">${ic('naplo')} Változásnapló</a><button class="ghost" id="export">${ic('le')} Adatexport Excelbe</button></p></section>
+  <section class="sec card"><h2>${ic('keszlet')} Mintaadatok</h2><p style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" id="seed">Mintaadatok betöltése</button>${mc?`<button class="del" id="unseed">Mintaadatok törlése (${mc})</button>`:''}</p></section>`:''}`;
+ },
+ naplo(){return `<section class="sec"><div class="sh"><h2>${ic('naplo')} Változásnapló</h2><a href="#beallitas" class="mute">← Beállítások</a></div>${D.naplo.length?`<div class="list">${D.naplo.map(r=>`<div class="row"><span><span class="t">${esc(r.ki)}</span> <span class="mute">${esc(r.muvelet)} · ${esc(r.mod)}</span><br>${esc(r.cim)}</span><span class="mute">${hdt(r.ido)}</span></div>`).join('')}</div>`:'<div class="empty">Még nincs bejegyzés a naplóban.</div>'}</section>`}
 };
+function usersHtml(){const rows=RANGOK.map(r=>{const u=USERS.find(x=>(x.email||'').toLowerCase()===r.id)||{};return{nev:u.nev||'–',email:r.id,rang:r.rang==='gazda'?'Gazda':r.rang==='ugyintezo'?'Ügyintéző':r.rang,ut:u.utolso}});return rows.length?`<div class="list">${rows.map(r=>`<div class="row"><span><span class="t">${esc(r.nev)}</span><br><span class="mute">${esc(r.email)}${r.ut?' · utoljára '+hdt(r.ut):' · még nem lépett be'}</span></span><span class="tag">${esc(r.rang)}</span></div>`).join('')}</div>`:'<p class="mute">Nincs adat.</p>'}
 
+/* ---------- önköltség ---------- */
+function onkoltseg(){
+ const per=me._per||'ev',since=per==='ev'?yr()+'-01-01':per==='12'?iso(new Date(Date.now()-365*864e5)):'0000';
+ const inP=r=>(r.datum||'')>=since;
+ const cost=ag=>sum(D.penz.filter(r=>inP(r)&&r.tipus==='Kiadás'&&r.agazat===ag),r=>r.osszeg)+sum(D.allatorvos.filter(r=>inP(r)&&!r.penzben&&L.agazatok.includes(r.faj)&&r.faj===ag),r=>r.koltseg);
+ const tejL=sum(D.fejes.filter(inP),milk);
+ const res=L.kategoriak.map(k=>{const s=k.nev.toLowerCase();let q=null,c=cost(k.agazat),u=k.arEgyseg;
+  if(s.includes('tojás')){q=sum(D.tojas.filter(inP),r=>r.db);u='db'}
+  else if(s.includes('tej')){q=tejL;u='l'}
+  else if(s.includes('hús')){q=sum(D.allomany.filter(r=>inP(r)&&r.tipus==='Vágás'),r=>r.kg);u='kg'}
+  else if(s.includes('sajt')){const kg=sum(D.feld.filter(inP),r=>r.menny),tl=sum(D.feld.filter(inP),r=>r.tej);const tk=L.kategoriak.find(x=>x.nev.toLowerCase().includes('tej'));const tejOn=tk&&tejL?cost(tk.agazat)/tejL:0;if(tl&&tejOn){c=tejOn*tl}q=kg;u='kg'}
+  if(q==null)return null;const unit=q?c/q:0;const mw=sum(D.munka.filter(r=>inP(r)&&r.agazat===k.agazat),munkaErt);
+  const pr=D.termek.filter(p=>p.kat===k.nev&&n(p.ar));const avg=pr.length?sum(pr,p=>p.ar)/pr.length:0;
+  const conv=(FAC[u]?.[k.arEgyseg]??1);const unitA=conv?unit/conv:unit;
+  const mwA=q?(mw/q)/(conv||1):0;
+  return{k,q,u,c,unitA,avg,mw,mwA}}).filter(Boolean);
+ return `<section class="sec card"><h2>${ic('allomany')} Önköltség</h2><div class="seg" style="margin:8px 0">${[['ev','Idei év'],['12','Elmúlt 12 hónap'],['all','Összes']].map(([v,l])=>`<button class="${per===v?'on':''}" data-per="${v}">${l}</button>`).join('')}</div>
+ ${res.length?`<div class="list">${res.map(r=>`<div class="row"><span class="lft"><span class="ic">${ic(katIk(r.k.nev))}</span><span><span class="t">${esc(r.k.nev)}</span><br><span class="mute">${nf(r.c)} Ft költség (${esc(r.k.agazat)}) / ${nf(r.q,1)} ${r.u}${r.avg?` · eladási ár átlag: ${nf(r.avg)} Ft/${esc(r.k.arEgyseg)}`:''}${r.mw&&r.q?`<br>+ munkaérték: ${nf(r.mw)} Ft → munkával együtt <b>${nf(r.unitA+r.mwA,r.unitA+r.mwA<10?1:0)} Ft/${esc(r.k.arEgyseg)}</b>`:''}</span></span></span><span class="v ${r.avg&&r.unitA>r.avg?'neg':r.avg?'pos':''}">${r.q?nf(r.unitA,r.unitA<10?1:0)+' Ft/'+esc(r.k.arEgyseg):'–'}</span></div>`).join('')}</div>`:'<p class="mute">Nincs adat.</p>'}
+ <p class="mute">A költség az adott kategóriához rendelt ágazat kiadásaiból jön (Beállítások → Listák → Termékkategóriák). Sajtnál a felhasznált tej önköltségével számol. Ha egy ágazatot több termék is használ, a költség mindegyiknél teljes egészében szerepel. A munkaérték (munkaóra × óradíj) külön szerepel, mert nem feltétlenül pénzbeli kiadás. Zöld: az eladási ár fedezi a pénzbeli önköltséget, piros: nem.</p></section>`;
+}
+
+/* ---------- renderelés ---------- */
 let cur='attekintes';
+function allowed(v){if(v==='naplo')return isG();const m=MENU.find(x=>x[0]===v);return !!m&&(isG()?m[3].includes('g'):m[3].includes('u'))}
+let pend=false;
 function render(){
- const nv=$('#nav');if(!nv.options.length)nv.innerHTML=TABS.map(([k,l])=>`<option value="${k}">${l}</option>`).join('');nv.value=cur;
+ if(!me.rang||!loaded.user)return;
+ const act=document.activeElement;if(act&&$('#view').contains(act)&&/INPUT|TEXTAREA|SELECT/.test(act.tagName)){pend=true;return}pend=false;
+ if(!allowed(cur))cur=isG()?'attekintes':'ertekesites';
+ const u=unread().length;
+ const nv=$('#nav');nv.innerHTML=MENU.filter(x=>allowed(x[0])).map(([k,l])=>`<option value="${k}">${l}${k==='uzenetek'&&u?` (${u} új)`:''}</option>`).join('')+(cur==='naplo'?'<option value="naplo">Változásnapló</option>':'');nv.value=cur;
+ const c=$('#msgc');c.hidden=!u;c.textContent=u;
+ const y=scrollY;
  $('#view').innerHTML=V[cur]();
+ scrollTo(0,y);
+ wake(cur==='terep'&&me.beall.ebren);
 }
-function route(){const h=location.hash.slice(1);cur=V[h]?h:'attekintes';render();scrollTo(0,0)}
-$('#nav').addEventListener('change',e=>{location.hash=e.target.value});
+function route(){const h=location.hash.slice(1);if(me.rang&&allowed(h)){cur=h;render();scrollTo(0,0)}}
 addEventListener('hashchange',route);
+$('#view').addEventListener('focusout',()=>setTimeout(()=>{if(pend)render()},50));
+$('#nav').addEventListener('change',e=>{location.hash=e.target.value});
+$('#msgb').addEventListener('click',()=>{location.hash='uzenetek'});
 
-/* űrlap */
+/* ---------- űrlapok ---------- */
 const dlg=$('#dlg'),frm=$('#frm');let fm=null,frec=null,armed=false;
+function opts(t,vals){
+ const fl=p=>L.fajok.filter(p).map(f=>f.nev);
+ switch(t){case'faj':return fl(()=>1);case'fajFej':return fl(f=>f.fejheto);case'fajTojo':return fl(f=>f.tojo);case'fajVem':return fl(f=>f.vem);case'fajKel':return fl(f=>f.kel);
+  case'agazat':return L.agazatok;case'kelMod':return L.kelMod;case'kat':return L.kategoriak.map(k=>k.nev);case'feldt':return L.feldTermekek.map(k=>k.nev);case'gep':return D.gep.map(g=>g.nev);case'ugyfel':return['',...D.ugyfel.map(u=>u.nev)];
+  case'allat':return['',...D.allat.filter(a=>!vals.faj||a.faj===vals.faj).map(allatLbl)];}
+ return t.startsWith('sel:')?t.slice(4).split('|'):[];
+}
 function field([k,l,t,def],r){
- const v=r?r[k]??'':(t==='date'?today():def??'');if(t==='date0')t='date';
- if(t==='allat')return `<label>${l}<select name="${k}"><option value="">Egész állomány</option>${D.allat.filter(a=>a.faj==='Kecske'||!FAJ.includes(a.faj)).map(a=>{const l=a.nev||[a.faj,a.hely].filter(Boolean).join(', ');return `<option ${l===v?'selected':''}>${esc(l)}</option>`}).join('')}</select></label>`;
- if(t&&t.startsWith('sel:'))return `<label>${l}<select name="${k}">${[...new Set([...t.slice(4).split('|'),...(v?[v]:[])])].map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
- return `<label>${l}<input name="${k}" type="${t==='date'?'date':t==='num'?'number':'text'}" ${t==='num'?'step="any" inputmode="decimal"':''} value="${esc(v)}"></label>`;
+ const v=r[k]??'';
+ if(t==='keszletId'){return `<label>${l}<select name="${k}">${[...D.keszlet].sort((a,b)=>(a.nev||'').localeCompare(b.nev||'','hu')).map(x=>`<option value="${esc(x.id)}" ${x.id===v?'selected':''}>${esc(x.nev)} (${nf(x.menny,2)} ${esc(x.egys||'')})</option>`).join('')}</select></label>`}
+ if(t==='allatId'){const a=D.allat.filter(x=>!r.faj||x.faj===r.faj);return `<label>${l}<select name="${k}" data-dep="faj"><option value="">– egyik sem –</option>${a.map(x=>`<option value="${esc(x.id)}" ${x.id===v?'selected':''}>${esc(allatLbl(x))} (${nf(n(x.db)||1)} db)</option>`).join('')}</select></label>`}
+ if(t&&!['num','date','date0','area','check'].includes(t)){const o=[...new Set([...opts(t,r),...(v?[v]:[])])];return `<label>${t==='kat'?`<span>${l}</span>`:l}<select name="${k}" ${t==='allat'?'data-dep="faj"':''}>${o.map(x=>`<option value="${esc(x)}" ${x===v?'selected':''}>${esc(x||'– nincs kiválasztva –')}</option>`).join('')}</select></label>`}
+ if(t==='area')return `<label>${l}<textarea name="${k}">${esc(v)}</textarea></label>`;
+ let lab=l;if(fm==='termek'&&k==='ar'){const kk=kat(r.kat||L.kategoriak[0]?.nev);lab=`Ár (Ft/${esc(kk.arEgyseg)})`}if(fm==='termek'&&k==='elerheto'){const kk=kat(r.kat||L.kategoriak[0]?.nev);lab=`Elérhető mennyiség (${esc(kk.egyseg)})`}
+ const HL={'geplog.munka':1,'etetes.takarmany':1,'allatorvos.orvos':1,'allatorvos.gyogyszer':1,'allatorvos.kezeles':1,'teendo.felelos':1,'munka.leiras':1,'kmozg.ki':1,'feld.termek':0};
+ if(HL[fm+'.'+k]){const nv=[...new Set(D[fm].map(x=>x[k]).filter(Boolean))].slice(0,60);return `<label>${lab}<input name="${k}" list="dl_${k}" value="${esc(v)}" autocomplete="off"><datalist id="dl_${k}">${nv.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label>`}
+ if(fm==='munka'&&k==='ki'){const nv=[...new Set([...D.munka.map(x=>x.ki),...USERS.map(u=>u.nev)].filter(Boolean))];return `<label>${lab}<input name="ki" list="kilist" value="${esc(v)}" autocomplete="off"><datalist id="kilist">${nv.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label>`}
+ return `<label data-l="${k}">${lab}<input name="${k}" type="${t==='date'||t==='date0'?'date':t==='num'?'number':'text'}" ${t==='num'?'step="any" inputmode="decimal"':''} value="${esc(v)}"></label>`;
 }
+function defaults(m){const o={};M[m].f.forEach(([k,,t,d])=>{o[k]=t==='date'?today():t==='keszletId'?([...D.keszlet].sort((a,b)=>(a.nev||'').localeCompare(b.nev||'','hu'))[0]?.id||''):d??(t&&t!=='num'&&!['date0','area'].includes(t)?(opts(t,o)[0]??''):'')});return o}
+const EXTRA={
+ geplog:r=>[r.tipus==='Bérmunka'&&n(r.dij)&&!r.penzDij?['Díj felvétele a pénzügyekhez',()=>{addPenz({tipus:'Bevétel',agazat:'Gépek',leiras:`Bérmunka – ${r.ugyfel||r.munka||r.gep}`,osszeg:n(r.dij),datum:r.datum});put('geplog',{...r,penzDij:true},r)}]:null,n(r.uzemanyag)&&n(r.uzar)&&!r.penzUz?['Üzemanyag felvétele a pénzügyekhez',()=>{addPenz({tipus:'Kiadás',agazat:'Gépek',leiras:`Üzemanyag – ${r.gep}`,osszeg:Math.round(n(r.uzemanyag)*n(r.uzar)),datum:r.datum});put('geplog',{...r,penzUz:true},r)}]:null],
+ allatorvos:r=>[n(r.koltseg)&&!r.penzben?['Költség felvétele a pénzügyekhez',()=>{addPenz({tipus:'Kiadás',agazat:L.agazatok.includes(r.faj)?r.faj:'Egyéb',leiras:`Állatorvos – ${r.kezeles||r.ok||''}`,osszeg:n(r.koltseg),datum:r.datum});put('allatorvos',{...r,penzben:true},r)}]:null],
+ dijak:r=>[['Befizetve (+ kiadás a pénzügybe)',()=>{addPenz({tipus:'Kiadás',agazat:r.agazat||'Egyéb',leiras:r.nev,osszeg:n(r.osszeg)});const st={Havi:1,'Negyedéves':3,'Éves':12}[r.ism];let h=r.hatarido;if(st&&h){const d=pd(h);d.setMonth(d.getMonth()+st);h=iso(d)}put('dijak',{...r,fizetve:today(),hatarido:st?h:r.hatarido},r)}],['Befizetve (pénzügy nélkül)',()=>{const st={Havi:1,'Negyedéves':3,'Éves':12}[r.ism];let h=r.hatarido;if(st&&h){const d=pd(h);d.setMonth(d.getMonth()+st);h=iso(d)}put('dijak',{...r,fizetve:today(),hatarido:h},r)}]],
+ teendo:r=>[r.allapot!=='Kész'?['Késznek jelölöm',()=>put('teendo',{...r,allapot:'Kész'},r)]:null,r.tipus==='Igény'&&n(r.koltseg)&&!r.penzben?['Megvéve – kiadás a pénzügybe',()=>{addPenz({tipus:'Kiadás',agazat:r.agazat||'Egyéb',leiras:r.cim,osszeg:n(r.koltseg)});put('teendo',{...r,allapot:'Kész',penzben:true},r)}]:null]
+};
 function openForm(m,id,pre){
- fm=m;frec=id?D[m].find(r=>r.id===id):null;armed=false;
- const r=frec||(pre?{tipus:pre,datum:today()}:null);
- frm.innerHTML=`<h2 style="font-size:26px">${frec?'Szerkesztés':'Új'}: ${M[m].t.toLowerCase()}</h2>${M[m].f.map(f=>field(f,r&&!frec?{...Object.fromEntries(M[m].f.map(([k,,t,d])=>[k,t==='date'?today():d??''])),...r}:r)).join('')}
- <div class="acts">${frec?'<button type="button" class="del" id="fdel">Törlés</button>':'<span></span>'}<span style="display:flex;gap:8px"><button type="button" class="ghost" id="fx">Mégse</button><button class="add">Mentés</button></span></div>`;
- dlg.showModal();
+ fm=m;frec=id?D[m].find(r=>r.id===id):null;armed=false;frm._custom=null;frm._click=null;frm.oninput=null;
+ const r=frec?{...frec}:{...defaults(m),...(pre||{})};
+ if(!frec&&m==='kmozg'&&!r.ki)r.ki=me.nev||'';
+ if(!frec&&m==='feld'){const t=L.feldTermekek.find(x=>x.nev===r.termek);if(t)r.erleles=t.erleles}
+ const ex=frec&&EXTRA[m]?EXTRA[m](frec).filter(Boolean):[];
+ frm.innerHTML=`<h2 tabindex="-1" autofocus>${ic(M[m].ik)} ${frec?'Szerkesztés':'Új'}: ${M[m].t.toLowerCase()}</h2>${M[m].f.map(f=>field(f,r)).join('')}
+ ${ex.length?`<div style="display:flex;gap:8px;flex-wrap:wrap">${ex.map((e,i)=>`<button type="button" class="pri" data-ex="${i}">${ic('check')} ${e[0]}</button>`).join('')}</div>`:''}
+ ${frec?`<p class="mute">Utoljára módosította: ${esc(frec.modKi||'')} ${hdt(frec.mod)}</p>`:''}
+ <div class="acts">${frec?`<button type="button" class="del" id="fdel">${ic('x')} Törlés</button>`:'<span></span>'}<span><button type="button" class="ghost" id="fx">Mégse</button><button class="add">${ic('check')} Mentés</button></span></div>`;
+ frm._ex=ex;
+ if(!dlg.open)dlg.showModal();
 }
+frm.addEventListener('change',e=>{
+ const el=e.target;if(!fm||frm._custom)return;
+ if(el.name==='faj'){const vals=Object.fromEntries(new FormData(frm));frm.querySelectorAll('select[data-dep=faj]').forEach(s=>{const f=M[fm].f.find(x=>x[0]===s.name);s.closest('label').outerHTML=field(f,{...vals,[s.name]:''})})}
+ if(fm==='munka'&&el.name==='ki'&&frm.oradij&&!frm.oradij.value){const l=[...D.munka].filter(x=>x.ki===el.value&&n(x.oradij)).sort((a,b)=>(b.datum||'').localeCompare(a.datum||''))[0];if(l)frm.oradij.value=l.oradij}
+ if(fm==='feld'&&el.name==='termek'){const t=L.feldTermekek.find(x=>x.nev===el.value);if(t&&frm.erleles)frm.erleles.value=t.erleles}
+ if(fm==='termek'&&el.name==='kat'){const k=kat(el.value);const a=frm.querySelector('[data-l=ar]'),b=frm.querySelector('[data-l=elerheto]');if(a)a.firstChild.textContent=`Ár (Ft/${k.arEgyseg})`;if(b)b.firstChild.textContent=`Elérhető mennyiség (${k.egyseg})`}
+});
 frm.addEventListener('submit',e=>{
- e.preventDefault();
- const fd=new FormData(frm),r={id:frec?.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6)};
- M[fm].f.forEach(([k,,t])=>{const v=fd.get(k);r[k]=t==='num'?(v===''?'':+v):String(v??'').trim()});
- r.mod=new Date().toISOString();
- put(fm,r);dlg.close();
+ e.preventDefault();if(frm._custom){frm._custom();return}
+ const fd=new FormData(frm),r={id:frec?.id||nid()};
+ if(frec)Object.keys(frec).forEach(k=>{if(!(k in r))r[k]=frec[k]});
+ M[fm].f.forEach(([k,,t])=>{const v=fd.get(k);r[k]=t==='num'?(v===''||v==null?'':+v):String(v??'').trim()});
+ if(fm==='kmozg'){const sg=x=>x.tipus==='Beérkezés'?1:-1;if(frec&&frec.tetel)inc('keszlet',frec.tetel,'menny',-sg(frec)*n(frec.menny));if(r.tetel)inc('keszlet',r.tetel,'menny',sg(r)*n(r.menny))}
+ if(fm==='allomany'){const sg=x=>['Szaporulat','Vásárlás'].includes(x.tipus)?1:-1;if(frec&&frec.csoport)inc('allat',frec.csoport,'db',-sg(frec)*n(frec.db));if(r.csoport)inc('allat',r.csoport,'db',sg(r)*n(r.db))}
+ put(fm,r,frec);dlg.close();
 });
 frm.addEventListener('click',e=>{
- if(e.target.id==='fx')dlg.close();
- if(e.target.id==='fdel'){if(!armed){armed=true;e.target.textContent='Biztosan törlöd?';return}del(fm,frec.id);dlg.close()}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='fx'){dlg.close();return}
+ if(b.dataset.ex!=null){frm._ex[+b.dataset.ex][1]();dlg.close();toast('Kész.');return}
+ if(b.id==='fdel'){if(!armed){armed=true;b.textContent='Biztosan törlöd? Koppints újra';return}
+  if(fm==='kmozg'&&frec.tetel){inc('keszlet',frec.tetel,'menny',(frec.tipus==='Beérkezés'?-1:1)*n(frec.menny))}
+  if(fm==='allomany'&&frec.csoport){const sg=['Szaporulat','Vásárlás'].includes(frec.tipus)?1:-1;inc('allat',frec.csoport,'db',-sg*n(frec.db))}
+  del(fm,frec.id);dlg.close();return}
+ if(frm._click)frm._click(b,e);
 });
-document.addEventListener('click',e=>{
- const b=e.target.closest('[data-new],[data-ed]');
- if(b&&!dlg.contains(b)){b.dataset.new?openForm(b.dataset.new,null,b.dataset.pre):openForm(b.dataset.ed,b.dataset.id)}
- if(e.target.id==='seed')seed();
-});
+dlg.addEventListener('close',()=>{frm._custom=null;frm._click=null;frm.oninput=null;fm=null;if(frm._onclose){const f=frm._onclose;frm._onclose=null;f()}});
 
-/* minta */
+/* ---------- rendelések ---------- */
+function openRend(id){
+ const old=id?D.rendeles.find(r=>r.id===id):null;fm=null;
+ const q={};(old?.tetelek||[]).forEach(t=>q[t.termekId]=t.menny);
+ const prods=D.termek.filter(p=>n(p.elerheto)>0||q[p.id]!=null).sort((a,b)=>(a.kat||'').localeCompare(b.kat||'','hu'));
+ const ugy=[...D.ugyfel].sort((a,b)=>(a.nev||'').localeCompare(b.nev||'','hu'));
+ frm.innerHTML=`<h2 tabindex="-1" autofocus>${ic('kosar')} ${old?'Rendelés módosítása':'Új rendelés'}</h2>
+ <label>Vevő<select name="ugyfel"><option value="">– válassz –</option>${ugy.map(u=>`<option value="${esc(u.id)}" ${old?.ugyfelId===u.id?'selected':''}>${esc(u.nev)}</option>`).join('')}<option value="__uj">+ Új vevő…</option></select></label>
+ <div id="ujv" hidden style="display:grid;gap:8px"><label>Új vevő neve<input name="uj_nev"></label><label>Telefon<input name="uj_tel" inputmode="tel"></label></div>
+ ${prods.length?prods.map(p=>{const k=kat(p.kat),max=n(p.elerheto)+n(q[p.id]);return `<label class="rrow"><span><b>${esc(p.nev)}</b> <span class="mute">${nf(p.ar)} Ft/${esc(k.arEgyseg)}</span></span><input type="number" step="any" min="0" inputmode="decimal" name="q_${esc(p.id)}" data-id="${esc(p.id)}" data-max="${max}" value="${q[p.id]??''}" placeholder="0 ${esc(k.egyseg)}"><small>elérhető: ${nf(max,2)} ${esc(k.egyseg)} <span class="lt" data-lt="${esc(p.id)}"></span></small></label>`}).join(''):'<p class="mute">Nincs elérhető termék. A Gazda az Értékesítés → Új termék gombbal vehet fel.</p>'}
+ <div class="tot">Összesen: <span id="rtot">0 Ft</span></div><p id="rwarn" class="neg" style="margin:0"></p>
+ <div class="acts"><span></span><span><button type="button" class="ghost" id="fx">Mégse</button><button class="add">${ic('check')} ${old?'Módosítás mentése':'Jóváhagyás'}</button></span></div>`;
+ const calc=()=>{let t=0,w='';frm.querySelectorAll('input[data-id]').forEach(i=>{const p=D.termek.find(x=>x.id===i.dataset.id),k=kat(p.kat),v=n(i.value),a=v*fac(k)*n(p.ar);t+=a;frm.querySelector(`[data-lt="${CSS.escape(p.id)}"]`).textContent=v?`· ${nf(a)} Ft`:'';if(v>n(i.dataset.max))w=`${p.nev}: több, mint az elérhető mennyiség!`});$('#rtot').textContent=nf(t)+' Ft';$('#rwarn').textContent=w;return{t,w}};
+ frm.oninput=calc;calc();
+ frm.querySelector('[name=ugyfel]').onchange=e=>{$('#ujv').hidden=e.target.value!=='__uj'};
+ frm._custom=()=>{
+  const{w}=calc();if(w)return;
+  let uid=frm.ugyfel.value,unev=D.ugyfel.find(u=>u.id===uid)?.nev||'';
+  if(uid==='__uj'){unev=frm.uj_nev.value.trim();if(!unev){$('#rwarn').textContent='Add meg az új vevő nevét.';return}uid=nid();put('ugyfel',{id:uid,nev:unev,tel:frm.uj_tel.value.trim(),email:'',cim:'',megj:''})}
+  if(!uid){$('#rwarn').textContent='Válassz vevőt.';return}
+  const tet=[];frm.querySelectorAll('input[data-id]').forEach(i=>{const v=n(i.value);if(v>0){const p=D.termek.find(x=>x.id===i.dataset.id),k=kat(p.kat);tet.push({termekId:p.id,nev:p.nev,kat:p.kat,egyseg:k.egyseg,arEgyseg:k.arEgyseg,fac:fac(k),ar:n(p.ar),menny:v})}});
+  if(!tet.length){$('#rwarn').textContent='Adj meg legalább egy tételt.';return}
+  const oq={};(old?.tetelek||[]).forEach(t=>oq[t.termekId]=n(t.menny));const nq={};tet.forEach(t=>nq[t.termekId]=t.menny);
+  new Set([...Object.keys(oq),...Object.keys(nq)]).forEach(k=>{const d=n(nq[k])-n(oq[k]);if(d&&D.termek.find(p=>p.id===k))inc('termek',k,'elerheto',-d)});
+  const sumTxt=a=>a.map(t=>`${t.nev} ${nf(t.menny,2)} ${t.egyseg}`).join(', ');
+  const r=old?{...old,ugyfelId:uid,ugyfelNev:unev,tetelek:tet,modositva:true,valtozasok:[...(old.valtozasok||[]),{ido:now(),ki:me.nev||me.email,elotte:`${old.ugyfelNev}: ${sumTxt(old.tetelek||[])} (${nf(rendOssz(old))} Ft)`,utana:`${unev}: ${sumTxt(tet)} (${nf(rendOssz({tetelek:tet}))} Ft)`}]}:{id:nid(),ido:now(),ki:me.nev||me.email,ugyfelId:uid,ugyfelNev:unev,tetelek:tet,kesz:false,torolt:false,modositva:false,penzben:false};
+  r.osszeg=rendOssz(r);put('rendeles',r,old);dlg.close();toast(old?'Rendelés módosítva.':`Rendelés rögzítve: ${nf(r.osszeg)} Ft`);
+ };
+ if(!dlg.open)dlg.showModal();
+}
+function openRendDet(id){
+ const r=D.rendeles.find(x=>x.id===id);if(!r)return;fm=null;let arm=false;
+ frm.innerHTML=`<h2 tabindex="-1" autofocus>${ic('kosar')} ${esc(r.ugyfelNev||'Rendelés')}</h2>
+ <p class="mute" style="margin:0">${hdt(r.ido)} · rögzítette: ${esc(r.ki||'')}${r.torolt?` · <span class="neg">törölte ${esc(r.toroltKi||'')}, ${hdt(r.toroltIdo)}</span>`:''}</p>
+ <div class="list">${(r.tetelek||[]).map(t=>`<div class="row"><span>${esc(t.nev)}<br><span class="mute">${nf(t.menny,2)} ${esc(t.egyseg)} × ${nf(t.ar)} Ft/${esc(t.arEgyseg)}</span></span><span class="v">${nf(lineAr(t))} Ft</span></div>`).join('')}</div>
+ <div class="tot">${nf(rendOssz(r))} Ft</div>
+ <p>${r.kesz?'<span class="tag">Kész</span>':'<span class="tag w">Előkészítésre vár</span>'}${r.modositva?'<span class="tag w">Módosítva</span>':''}${r.penzben?'<span class="tag">Pénzügyben</span>':''}</p>
+ <div id="valt" hidden>${(r.valtozasok||[]).map(v=>`<div class="card" style="padding:10px"><b>${esc(v.ki)}</b> <span class="mute">${hdt(v.ido)}</span><br><span class="mute">Előtte:</span> ${esc(v.elotte)}<br><span class="mute">Utána:</span> ${esc(v.utana)}</div>`).join('')}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">
+ ${!r.torolt&&isG()?`<button type="button" class="pri" data-a="kesz">${ic('check')} ${r.kesz?'Mégsem kész':'Kész (előkészítve)'}</button>`:''}
+ ${!r.torolt&&isG()&&!r.penzben?`<button type="button" class="pri" data-a="penz">${ic('penz')} Rendelés felvétele a pénzügyekhez</button>`:''}
+ ${isG()&&r.modositva?`<button type="button" class="ghost" data-a="valt">${ic('naplo')} Módosítások megtekintése</button>`:''}
+ ${!r.torolt?`<button type="button" class="ghost" data-a="mod">${ic('teendo')} Módosítás</button>`:''}
+ </div>
+ <div class="acts">${!r.torolt?`<button type="button" class="del" data-a="del">${ic('x')} Rendelés törlése</button>`:'<span></span>'}<button type="button" class="ghost" id="fx">Bezárás</button></div>`;
+ frm._custom=()=>{};
+ frm._click=b=>{const a=b.dataset.a;if(!a)return;
+  if(a==='kesz'){const k=!r.kesz;let cl=r.csomagLevonva;if(k&&!cl){csomagApply(r,1);cl=true}else if(!k&&cl){csomagApply(r,-1);cl=false}put('rendeles',{...r,kesz:k,csomagLevonva:cl},r);dlg.close();if(k)toast('Kész – a csomagolóanyag levonva a készletből.')}
+  if(a==='valt'){$('#valt').hidden=!$('#valt').hidden}
+  if(a==='mod'){openRend(r.id)}
+  if(a==='penz'){const by={};(r.tetelek||[]).forEach(t=>{const g=kat(t.kat).agazat||'Egyéb';by[g]=(by[g]||0)+lineAr(t)});Object.entries(by).forEach(([g,s])=>addPenz({tipus:'Bevétel',agazat:g,leiras:`Rendelés – ${r.ugyfelNev}`,osszeg:Math.round(s)}));put('rendeles',{...r,penzben:true},r);dlg.close();toast('Felvéve a pénzügyekhez.')}
+  if(a==='del'){if(!arm){arm=true;b.textContent='Biztosan törlöd? Koppints újra';return}(r.tetelek||[]).forEach(t=>{if(D.termek.find(p=>p.id===t.termekId))inc('termek',t.termekId,'elerheto',n(t.menny))});put('rendeles',{...r,torolt:true,toroltIdo:now(),toroltKi:me.nev||me.email},r);dlg.close();toast('Rendelés törölve, a mennyiség visszakerült.')}
+ };
+ if(!dlg.open)dlg.showModal();
+}
+
+/* ---------- üzenetek ---------- */
+function openMsg(){
+ fm=null;const us=USERS.filter(u=>u.id!==me.uid&&RANGOK.some(r=>r.id===(u.email||'').toLowerCase()));
+ frm.innerHTML=`<h2 tabindex="-1" autofocus>${ic('mail')} Új üzenet</h2><label>Üzenet<textarea name="szoveg" required></textarea></label>
+ <p class="mute" style="margin:0">Kik lássák?</p>
+ <label class="chk"><input type="checkbox" name="c" value="mindenki" checked> Mindenki</label>
+ <label class="chk"><input type="checkbox" name="c" value="r:gazda"> Minden Gazda</label>
+ <label class="chk"><input type="checkbox" name="c" value="r:ugyintezo"> Minden Ügyintéző</label>
+ ${us.map(u=>`<label class="chk"><input type="checkbox" name="c" value="${esc(u.id)}"> ${esc(u.nev||u.email)}</label>`).join('')}
+ <p id="mw" class="neg" style="margin:0"></p>
+ <div class="acts"><span></span><span><button type="button" class="ghost" id="fx">Mégse</button><button class="add">${ic('mail')} Küldés</button></span></div>`;
+ frm._custom=()=>{const t=frm.szoveg.value.trim(),c=[...frm.querySelectorAll('input[name=c]:checked')].map(i=>i.value);if(!t||!c.length){$('#mw').textContent='Írj üzenetet és válassz címzettet.';return}
+  const lbl=c.map(x=>x==='mindenki'?'mindenki':x==='r:gazda'?'Gazdák':x==='r:ugyintezo'?'Ügyintézők':(USERS.find(u=>u.id===x)?.nev||'?')).join(', ');
+  setDoc(doc(fs,'uzenetek',nid()),{szoveg:t,cimzettek:c,cimzettNev:lbl,szerzo:me.uid,szerzoNev:me.nev||me.email,ido:now()}).catch(err);dlg.close();toast('Üzenet elküldve.')};
+ if(!dlg.open)dlg.showModal();
+}
+function maybePopup(){
+ if(popped||!loaded.msg||!loaded.user||dlg.open)return;popped=true;
+ const since=[me.olvasva,me.popup].sort().pop()||'';const u=MSG.filter(m=>msgVis(m)&&m.szerzo!==me.uid&&(m.ido||'')>since);
+ if(!u.length)return;fm=null;
+ frm.innerHTML=`<h2 tabindex="-1" autofocus>${ic('mail')} ${u.length} új üzenet</h2>${u.slice(0,6).map(m=>`<article class="msg uj"><b>${esc(m.szerzoNev)}</b> <span class="mute">${hdt(m.ido)}</span><p>${esc(m.szoveg)}</p></article>`).join('')}${u.length>6?`<p class="mute">…és még ${u.length-6}. Az Üzenetek menüben mindet látod.</p>`:''}<div class="acts"><span></span><button class="add">Rendben</button></div>`;
+ frm._custom=()=>dlg.close();frm._onclose=()=>setDoc(doc(fs,'felhasznalok',me.uid),{popup:now()},{merge:true}).catch(()=>{});
+ dlg.showModal();
+}
+
+/* ---------- listák szerkesztése ---------- */
+const LSPEC={
+ fajok:{t:'Állatfajok',f:[['nev','Név'],['ikon','Ikon','sel:'+FAJIK.join('|')],['vem','Vemhesség (nap)','num'],['kel','Keltetés (nap)','num'],['lamp','Lámpázás (nap)','num'],['fejheto','Fejhető','check'],['tojo','Tojást ad','check']]},
+ agazatok:{t:'Ágazatok',simple:1},
+ kategoriak:{t:'Termékkategóriák és csomagolásuk',f:[['nev','Név'],['egyseg','Rendelési egység','sel:db|kg|dkg|g|l'],['arEgyseg','Ár egysége','sel:db|kg|dkg|g|l'],['agazat','Költség ágazata','agazat'],['ikon','Ikon','sel:tojas|hus|sajt|tej|kert|kosar'],...[1,2,3].flatMap(i=>[['cs'+i,i+'. csomagolóanyag','csomag'],['cs'+i+'db','…ebből (db)','num'],['cs'+i+'per','…ennyi egységenként','num']])]},
+ csomag:{t:'Csomagolóanyagok',f:[['nev','Név'],['egys','Egység','sel:db|m|tekercs|kg|csomag']]},
+ kelMod:{t:'Keltetési módok',simple:1},
+ feldTermekek:{t:'Feldolgozott termékek',f:[['nev','Név'],['erleles','Érlelési idő (nap)','num']]}
+};
+function openList(k){
+ fm=null;const s=LSPEC[k];let items=structuredClone(L[k]);
+ const draw=()=>{
+  const rows=items.map((it,i)=>s.simple?`<div class="li" style="grid-template-columns:1fr auto"><label>Név<input data-i="${i}" data-k="_" value="${esc(it)}"></label><button type="button" class="x" data-rm="${i}" aria-label="Törlés">${ic('x')}</button></div>`:
+   `<div class="li">${s.f.map(([fk,fl,ft])=>ft==='check'?`<label class="chk"><input type="checkbox" data-i="${i}" data-k="${fk}" ${it[fk]?'checked':''}> ${fl}</label>`:ft&&ft!=='num'?`<label>${fl}<select data-i="${i}" data-k="${fk}">${(ft==='agazat'?L.agazatok:ft==='csomag'?['',...L.csomag.map(c=>c.nev)]:ft.slice(4).split('|')).map(o=>`<option ${o===it[fk]?'selected':''}>${esc(o||'– nincs –')}</option>`).join('')}</select></label>`:`<label>${fl}<input data-i="${i}" data-k="${fk}" ${ft==='num'?'type="number" inputmode="decimal"':''} value="${esc(it[fk]??'')}"></label>`).join('')}<button type="button" class="x" data-rm="${i}" aria-label="Törlés">${ic('x')} Törlés</button></div>`).join('');
+  frm.innerHTML=`<h2 tabindex="-1" autofocus>${ic('lista')} ${s.t}</h2>${k==='fajok'?'<p class="mute" style="margin:0">A vemhességi idő a Fedeztetés/Ellésnél, a keltetési és lámpázási idő a Keltetésnél kell. Amit nem használsz, hagyd üresen.</p>':''}${rows}<button type="button" class="ghost" id="ladd">${ic('plus')} Új sor</button><div class="acts"><button type="button" class="ghost" id="lreset">Alapértelmezés</button><span><button type="button" class="ghost" id="fx">Mégse</button><button class="add">${ic('check')} Mentés</button></span></div>`;
+ };
+ const read=()=>{frm.querySelectorAll('[data-i]').forEach(el=>{const i=+el.dataset.i,fk=el.dataset.k;if(s.simple){items[i]=el.value.trim();return}const t=s.f.find(x=>x[0]===fk)[2];items[i][fk]=t==='check'?el.checked:t==='num'?(el.value===''?'':+el.value):el.value.trim()})};
+ frm._click=b=>{if(b.id==='ladd'){read();items.push(s.simple?'':{});draw()}if(b.dataset.rm!=null){read();items.splice(+b.dataset.rm,1);draw()}if(b.id==='lreset'){items=structuredClone(DEF[k]);draw()}};
+ frm._custom=()=>{read();const clean=s.simple?items.filter(Boolean):items.filter(x=>x.nev);setDoc(doc(fs,'listak','beallitas'),{[k]:clean},{merge:true}).catch(err);if(k==='csomag')clean.forEach(c=>{if(!stock(c.nev))put('keszlet',{id:nid(),nev:c.nev,menny:0,egys:c.egys||'db',min:''})});logit('listak','módosítás',s.t);dlg.close();toast('Lista elmentve.')};
+ draw();if(!dlg.open)dlg.showModal();
+}
+
+/* ---------- push ---------- */
+async function pushOn(){
+ if(!CFG.vapidKey){toast('A telefonos értesítés még nincs beállítva (hiányzik a VAPID kulcs) – lásd az útmutatót.');return}
+ if(!('serviceWorker' in navigator)||!('Notification' in window)){toast('Ez a böngésző nem támogatja. iPhone-on előbb tedd az appot a kezdőképernyőre.');return}
+ try{const p=await Notification.requestPermission();if(p!=='granted'){toast('Nem engedélyezted az értesítéseket.');return}
+  const reg=await navigator.serviceWorker.register('firebase-messaging-sw.js');
+  const{getMessaging,getToken,onMessage}=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js');
+  const msgg=getMessaging(app);const t=await getToken(msgg,{vapidKey:CFG.vapidKey,serviceWorkerRegistration:reg});
+  await setDoc(doc(fs,'felhasznalok',me.uid),{tokens:arrayUnion(t)},{merge:true});
+  onMessage(msgg,p=>toast((p.notification?.title||'')+' – '+(p.notification?.body||'')));
+  toast('Értesítések bekapcsolva ezen az eszközön.');
+ }catch(e){toast('Nem sikerült: '+(e.code||e.message))}
+}
+
+/* ---------- export ---------- */
+function loadXLSX(){return new Promise((ok,no)=>{if(window.XLSX)return ok();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function exportXlsx(){
+ toast('Excel készül…');try{await loadXLSX()}catch(e){toast('Nem sikerült betölteni az exportálót (nincs internet?).');return}
+ const wb=XLSX.utils.book_new();
+ GCOLS.forEach(k=>{if(!D[k].length)return;let rows=D[k];if(k==='rendeles')rows=rows.map(r=>({datum:r.ido,vevo:r.ugyfelNev,tetelek:(r.tetelek||[]).map(t=>`${t.nev} ${t.menny} ${t.egyseg}`).join('; '),osszeg:rendOssz(r),kesz:r.kesz?'igen':'nem',torolt:r.torolt?'igen':'nem'}));else rows=rows.map(({id,...x})=>x);
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),(M[k]?.t||'Rendelések').replace(/[\\/?*[\]:]/g,' ').slice(0,31))});
+ XLSX.writeFile(wb,`farmocska-${today()}.xlsx`);
+}
+
+/* ---------- minta ---------- */
 function seed(){
  const d=k=>{const x=new Date();x.setDate(x.getDate()+k);return iso(x)};let i=0;
- const add=(m,o)=>put(m,{id:'minta'+(i++)+Date.now().toString(36),...o});
- [['Kecske',1,'Bogyó','Kecskeól'],['Kecske',1,'Mazsola','Kecskeól'],['Tyúk',14,'','Tyúkól'],['Kacsa',6,'','Kisház'],['Fürj',20,'','Fürjketrec'],['Disznó',2,'','Disznóól'],['Nyúl',8,'','Nyúlketrec'],['Galamb',12,'','Padlás']].forEach(([faj,db,nev,hely])=>add('allat',{faj,db,nev,hely,fulszam:'',szul:'',megj:'Minta'}));
- for(let k=-9;k<=0;k++){['Bogyó','Mazsola'].forEach((a,j)=>add('fejes',{datum:d(k),allat:a,reggel:1.4+j*0.3+(k%3)*0.1,este:1.2+j*0.2}));add('tojas',{datum:d(k),faj:'Tyúk',db:9+(k%4)});add('tojas',{datum:d(k),faj:'Fürj',db:14+(k%3)})}
+ const add=(m,o)=>{const id='minta'+(i++)+Date.now().toString(36);put(m,{id,...o});return id};
+ const g=[['Kecske',1,'Bogyó','Kecskeól'],['Kecske',1,'Mazsola','Kecskeól'],['Tyúk',14,'','Tyúkól'],['Kacsa',6,'','Kisház'],['Fürj',20,'','Fürjketrec'],['Disznó',2,'','Disznóól'],['Nyúl',8,'','Nyúlketrec'],['Galamb',12,'','Padlás']].map(([faj,db,nev,hely])=>add('allat',{faj,db,nev,hely,fulszam:'',szul:'',megj:'Minta'}));
+ for(let k=-9;k<=0;k++){['Bogyó','Mazsola'].forEach((a,j)=>add('fejes',{datum:d(k),faj:'Kecske',allat:a,reggel:1.4+j*0.3,este:1.2+j*0.2}));add('tojas',{datum:d(k),faj:'Tyúk',db:9+(k%4)});add('tojas',{datum:d(k),faj:'Fürj',db:14+(k%3)})}
  add('alom',{faj:'Nyúl',anya:'Hópihe',apa:'',fedez:d(-40),'ellés':d(-9),szul:8,elhull:1,valaszt:'',megj:'Minta'});
- add('alom',{faj:'Nyúl',anya:'Csoki',apa:'',fedez:d(-24),'ellés':'',szul:'',elhull:'',valaszt:'',megj:'Minta'});
- add('alom',{faj:'Disznó',anya:'Malacka',apa:'',fedez:d(-100),'ellés':'',szul:'',elhull:'',valaszt:'',megj:'Minta'});
+ add('alom',{faj:'Disznó',anya:'Malacka',apa:'',fedez:d(-110),'ellés':'',szul:'',elhull:'',valaszt:'',megj:'Minta'});
  add('keltetes',{faj:'Tyúk',mod:'Keltetőgép',berak:d(-45),tojas:30,termeketlen:4,kikelt:22,megj:'Minta'});
  add('keltetes',{faj:'Fürj',mod:'Keltetőgép',berak:d(-5),tojas:48,termeketlen:'',kikelt:'',megj:'Minta'});
+ add('allomany',{datum:d(-9),tipus:'Szaporulat',faj:'Nyúl',csoport:'',db:7,kg:'',ar:'',megj:'Minta'});
  add('etetes',{takarmany:'Széna',kgnap:2.5,letszam:2,napok:365,ar:45});
- add('etetes',{takarmany:'Tojótáp',kgnap:0.12,letszam:14,napok:365,ar:180});
- add('agyas',{kod:'T1-01..06',noveny:'Paradicsom',fajtak:'Ökörszív, San Marzano, koktél',db:6,hossz:16,szel:0.75,tom2:5,hozam:5.8,magg:4,palanta:d(60),kiultet:d(130),terulet:'1. terület'});
- add('agyas',{kod:'T1-07..11',noveny:'Paprika és padlizsán',fajtak:'Kápia, TV paprika, Ilia padlizsán',db:5,hossz:16,szel:0.75,tom2:5.7,hozam:3.75,magg:3,palanta:d(50),kiultet:d(135),terulet:'1. terület'});
- add('feld',{termek:'Kecskesajt',datum:d(-25),menny:1.5,tej:15,erleles:30});
+ add('feld',{termek:'Kecskesajt',datum:d(-28),menny:1.5,tej:15,erleles:30});
+ add('allatorvos',{datum:d(-2),faj:'Kecske',allat:'Bogyó',ok:'Sántítás',kezeles:'Körömápolás, kezelés',gyogyszer:'Minta szer',adag:'naponta 1× 5 ml',napok:5,idopont:'reggel',varakozas:7,koltseg:8000,orvos:'',megj:'Minta'});
  add('penz',{datum:d(-5),tipus:'Bevétel',agazat:'Kecske',leiras:'Sajt, piac',osszeg:18000});
- add('penz',{datum:d(-8),tipus:'Kiadás',agazat:'Takarmány',leiras:'Széna 20 bála',osszeg:60000});
- add('munka',{datum:d(-1),ki:'Botond',agazat:'Kecske',ora:2,leiras:'Fejés, ól takarítás'});
- add('keszlet',{nev:'Széna',menny:1200,egys:'kg',min:400});add('keszlet',{nev:'Tojótáp',menny:150,egys:'kg',min:50});
+ add('penz',{datum:d(-8),tipus:'Kiadás',agazat:'Baromfi',leiras:'Tojótáp',osszeg:12000});
+ add('penz',{datum:d(-8),tipus:'Kiadás',agazat:'Kecske',leiras:'Széna',osszeg:30000});
+ add('dijak',{nev:'Kamarai tagdíj',osszeg:5000,hatarido:d(10),ism:'Éves',agazat:'Egyéb',megj:'Minta'});
+ add('munka',{datum:d(-1),ki:me.nev||'Gazda',agazat:'Kecske',ora:2,oradij:2000,leiras:'Fejés, ól takarítás'});add('munka',{datum:d(-2),ki:'Minta segítő',agazat:'Kert',ora:4,oradij:1800,leiras:'Ágyások előkészítése'});
+ const sz=add('keszlet',{nev:'Széna',menny:1200,egys:'kg',min:400});L.csomag.forEach(c=>{if(!stock(c.nev))add('keszlet',{nev:c.nev,menny:40,egys:c.egys||'db',min:10})});add('kmozg',{datum:d(-1),tetel:sz,tipus:'Saját felhasználás',menny:0,ki:'',megj:'Minta (0 kg, nem változtat)'});
  add('gep',{nev:'Kistraktor',uzemora:1240,szerviz:d(-170),kov:d(12),megj:'Olajcsere'});
+ add('geplog',{datum:d(-2),gep:'Kistraktor',munka:'Szántás',ora:3,uzemanyag:9,uzar:620,tipus:'Bérmunka',ugyfel:'Minta Mária',dij:25000,megj:''});
+ add('teendo',{tipus:'Karbantartás',cim:'Kecskeól ajtaja',felelos:'',hatarido:d(3),surg:'Sürgős',allapot:'Teendő',menny:'',koltseg:'',agazat:'Kecske',megj:''});
+ add('teendo',{tipus:'Igény',cim:'Tojótáp',felelos:'',hatarido:'',surg:'Közepes',allapot:'Teendő',menny:'2 zsák',koltseg:12000,agazat:'Baromfi',megj:''});
+ add('termek',{kat:'Tojás',nev:'Tyúktojás',elerheto:60,ar:90,megj:''});add('termek',{kat:'Sajt',nev:'Érlelt kecskesajt',elerheto:150,ar:9000,megj:''});add('termek',{kat:'Tej',nev:'Kecsketej',elerheto:10,ar:800,megj:''});
+ add('ugyfel',{nev:'Minta Mária',tel:'+36 30 000 0000',email:'',cim:'',megj:'Minta vevő'});
+ toast('Mintaadatok betöltve.');
 }
-route();
+function unseed(){GCOLS.forEach(m=>D[m].filter(r=>String(r.id).startsWith('minta')).forEach(r=>del(m,r.id)));toast('Mintaadatok törölve.')}
+
+/* ---------- kattintások ---------- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,a');if(!b||dlg.contains(b))return;
+ const ds=b.dataset;
+ if(ds.new){openForm(ds.new,null,ds.pre?{tipus:ds.pre}:null);return}
+ if(ds.ed){openForm(ds.ed,ds.id);return}
+ if(ds.rend){openRendDet(ds.rend);return}
+ if(ds.tb){TB[ds.tb][2]();return}
+ if(ds.fs){saveBeall({fs:+ds.fs});return}
+ if(ds.skin){saveBeall({skin:ds.skin});return}
+ if(ds.per){me._per=ds.per;render();return}
+ if(ds.mper){me._mper=ds.mper;render();return}
+ if(ds.lst){openList(ds.lst);return}
+ if(ds.delmsg){deleteDoc(doc(fs,'uzenetek',ds.delmsg)).catch(err);return}
+ if(ds.tbu||ds.tbd){const k=ds.tbu||ds.tbd,a=[...(me.beall.terep||[]).filter(x=>TB[x]),...Object.keys(TB).filter(x=>!(me.beall.terep||[]).includes(x))],i=a.indexOf(k),j=ds.tbu?i-1:i+1;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];const on=new Set(me.beall.terep||[]);saveBeall({terep:a.filter(x=>on.has(x))});return}
+ switch(b.id){
+  case'ujrend':openRend();break;case'ujmsg':openMsg();break;
+  case'seed':seed();break;case'seedx':saveBeall({mintaRejt:true});break;
+  case'unseed':if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Biztosan? Koppints újra';return}unseed();break;
+  case'kilep':signOut(auth);break;
+  case'pw':sendPasswordResetEmail(auth,auth.currentUser.email).then(()=>toast('Jelszócseréhez e-mailt küldtünk: '+auth.currentUser.email)).catch(er=>toast('Nem sikerült: '+er.code));break;
+  case'push':pushOn();break;case'export':exportXlsx();break;
+ }
+});
+document.addEventListener('change',e=>{
+ const el=e.target;if(dlg.contains(el))return;
+ if(el.id==='snev'){const v=el.value.trim();setDoc(doc(fs,'felhasznalok',me.uid),{nev:v},{merge:true}).catch(err);toast('Név elmentve.')}
+ if(el.id==='kontr')saveBeall({kontraszt:el.checked});
+ if(el.id==='ebren')saveBeall({ebren:el.checked});
+ if(el.id==='sstart')saveBeall({start:el.value});
+ if(el.dataset.tbk){const k=el.dataset.tbk,cur_=me.beall.terep||[];saveBeall({terep:el.checked?[...cur_,k]:cur_.filter(x=>x!==k)})}
+});
 </script>
 </body>
 </html>
