@@ -1,14 +1,35 @@
-// Ez a fájl fogadja a telefonos értesítéseket, akkor is, ha az app nincs megnyitva (Farmocska 2.3).
-importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
-importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js');
+// Farmocska kezelő 2.3.1 – ez a fájl fogadja a telefonos értesítéseket.
+// Minden beérkező értesítést maga jelenít meg, akkor is, ha az app a háttérben
+// vagy bezárva van (a Firebase alap viselkedése helyett, ami egyes Androidokon elnyelte).
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 
-firebase.initializeApp({
-  apiKey: "AIzaSyAP7dh98ag-QkGkt3TG9yrgO00f7hmWnes",
-  authDomain: "farmocska-af61e.firebaseapp.com",
-  projectId: "farmocska-af61e",
-  storageBucket: "farmocska-af61e.firebasestorage.app",
-  messagingSenderId: "396975209285",
-  appId: "1:396975209285:web:578584e2da05594623dc2c"
+self.addEventListener('push', e => {
+  let p = {};
+  try { p = e.data ? e.data.json() : {}; } catch (x) { p = { notification: { title: 'Farmocska', body: e.data ? e.data.text() : '' } }; }
+  const n = p.notification || {};
+  const link = (p.fcmOptions && p.fcmOptions.link) || (p.fcm_options && p.fcm_options.link) || n.click_action || './';
+  e.waitUntil(self.registration.showNotification(n.title || 'Farmocska', {
+    body: n.body || '',
+    icon: n.icon || 'icon-192.png',
+    badge: n.badge || 'icon-192.png',
+    tag: n.tag || undefined,
+    renotify: !!n.tag,
+    data: { link }
+  }));
 });
-firebase.messaging();
-// Az értesítésre koppintva a Firebase magától megnyitja az appot (fcmOptions.link).
+
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const link = (e.notification.data && e.notification.data.link) || './';
+  e.waitUntil((async () => {
+    const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const c of all) {
+      if (c.url.startsWith(self.registration.scope)) {
+        try { await c.navigate(link); } catch (x) {}
+        return c.focus();
+      }
+    }
+    return self.clients.openWindow(link);
+  })());
+});
