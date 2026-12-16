@@ -11,4 +11,4 @@ export const firebaseConfig = {
 
 // Telefonos értesítésekhez: Firebase-konzol → Project settings → Cloud Messaging
 // → Web Push certificates → Generate key pair. A kapott kulcsot ide másold.
-export const vapidKey = "";
+export const vapidKey = "BPZ_Pj30v27TPjlSH8usRPFN6l3NzYOLUFLMlcS1cwiaRCiq3B5w22uiy7H-8BnwvVF3Q50HRdoPvXd6xwpHUVU";
