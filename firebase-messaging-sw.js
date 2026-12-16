@@ -1,4 +1,4 @@
-// Ez a fájl fogadja a telefonos értesítéseket, akkor is, ha az app nincs megnyitva.
+// Ez a fájl fogadja a telefonos értesítéseket, akkor is, ha az app nincs megnyitva (Farmocska 2.3).
 importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
 importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js');
 
