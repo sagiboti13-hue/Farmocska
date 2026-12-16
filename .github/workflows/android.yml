@@ -1,0 +1,66 @@
+# Farmocska androidos app összerakása. Kézzel: Actions → Android app → Run workflow.
+# A kész app a Releases alatt jelenik meg: .../releases/latest/download/Farmocska.apk
+name: Android app
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/android.yml', 'google-services.json', 'icon-512.png']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: android-actions/setup-android@v3
+      - name: App összerakása
+        run: |
+          set -e
+          mkdir app && cd app
+          npm init -y >/dev/null
+          npm i @capacitor/core@9 @capacitor/cli@9 @capacitor/android@9 @capacitor/push-notifications@9
+          mkdir www
+          echo '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=https://sagiboti13-hue.github.io/Farmocska/">Betöltés…' > www/index.html
+          cat > capacitor.config.json <<'JSON'
+          {
+            "appId": "hu.farmocska.kezelo",
+            "appName": "Farmocska",
+            "webDir": "www",
+            "server": { "url": "https://sagiboti13-hue.github.io/Farmocska/", "allowNavigation": ["sagiboti13-hue.github.io"] },
+            "android": { "backgroundColor": "#1f4d2e" },
+            "plugins": { "PushNotifications": { "presentationOptions": ["sound", "alert"] } }
+          }
+          JSON
+          npx cap add android
+          cp ../google-services.json android/app/google-services.json
+          # ikon
+          mkdir -p assets && cp ../icon-512.png assets/icon-only.png && cp ../icon-512.png assets/icon-foreground.png
+          npx -y @capacitor/assets@4 generate --android --iconBackgroundColor '#1f4d2e' --splashBackgroundColor '#1f4d2e' || echo "ikon generálás kihagyva"
+          # értesítési kis ikon (fehér pajta) és alapértelmezett csatorna
+          mkdir -p android/app/src/main/res/drawable
+          cat > android/app/src/main/res/drawable/ic_stat_farm.xml <<'XML'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+            <path android:fillColor="#FFFFFFFF" android:pathData="M12,3L2,10.5V21h7v-6h6v6h7V10.5L12,3zM12,7.2a1.6,1.6 0,1 1,0 3.2a1.6,1.6 0,1 1,0 -3.2z"/>
+          </vector>
+          XML
+          sed -i '0,/android:theme="@style\/AppTheme">/s//&\n        <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable\/ic_stat_farm" \/>\n        <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="farmocska" \/>\n        <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color\/farm_green" \/>/' android/app/src/main/AndroidManifest.xml
+          cat > android/app/src/main/res/values/farm_colors.xml <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources><color name="farm_green">#2F6B40</color></resources>
+          XML
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"2.3.${{ github.run_number }}\"/" android/app/build.gradle
+          npx cap sync android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../../Farmocska.apk
+      - name: Közzététel
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app
+          name: Farmocska androidos app
+          body: "Telepítés: töltsd le a Farmocska.apk fájlt a telefonon, és nyisd meg. A telefon rákérdez, engedélyezed-e az ismeretlen forrásból telepítést – engedélyezd."
+          files: Farmocska.apk
+          make_latest: true
