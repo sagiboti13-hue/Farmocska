@@ -262,16 +262,13 @@ jobs:
           perl -0pi -e 's#</intent-filter>#</intent-filter>\n            <intent-filter>\n                <action android:name="android.intent.action.VIEW" />\n                <category android:name="android.intent.category.DEFAULT" />\n                <category android:name="android.intent.category.BROWSABLE" />\n                <data android:scheme="farmocska" />\n            </intent-filter>#' $M
           perl -0pi -e 's#</application>#    <receiver android:name=".FarmWidget" android:exported="false">\n            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="\@xml/farm_widget_info" />\n        </receiver>\n    </application>#' $M
           grep -q 'farmocska' $M && grep -q 'FarmWidget' $M
+          # 2.5.1: a saját kulccsal írja alá (a régi beállítást az új Gradle figyelmen kívül hagyta)
+          cp ~/.android/debug.keystore android/app/farm.keystore
+          perl -0pi -e "s/^android \\{/android {\n    signingConfigs {\n        debug {\n            storeFile file('farm.keystore')\n            storePassword 'android'\n            keyAlias 'androiddebugkey'\n            keyPassword 'android'\n        }\n    }/m" android/app/build.gradle
+          grep -q "farm.keystore" android/app/build.gradle
           sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"2.5.${{ github.run_number }}\"/" android/app/build.gradle
           npx cap sync android
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
           cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../../Farmocska.apk
-      - name: Közzététel
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: app
-          name: Farmocska app – build ${{ github.run_number }}
-          body: "build ${{ github.run_number }} · Telepítés: töltsd le a Farmocska.apk fájlt a telefonon, és nyisd meg. A telefon rákérdez, engedélyezed-e az ismeretlen forrásból telepítést – engedélyezd. Letöltőoldal: https://sagiboti13-hue.github.io/Farmocska/letoltes.html"
-          files: Farmocska.apk
-          make_latest: true
+          AS=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)apksigner
+          $AS verify --print-certs app/build/outputs/apk
