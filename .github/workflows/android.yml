@@ -270,5 +270,17 @@ jobs:
           npx cap sync android
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
           cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
-          AS=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)apksigner
-          $AS verify --print-certs app/build/outputs/apk
+          APK=$(find app/build/outputs/apk -name '*.apk' -type f | head -1)
+          echo "APK: $APK"
+          BT=$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)
+          "$ANDROID_HOME/build-tools/$BT/apksigner" verify --print-certs "$APK" | tee /tmp/cert.txt
+          grep -q "CN=Farmocska" /tmp/cert.txt || { echo "::error::Nem a Farmocska kulccsal lett aláírva"; exit 1; }
+          cp "$APK" ../../Farmocska.apk
+      - name: Közzététel
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app
+          name: Farmocska app – build ${{ github.run_number }}
+          body: "build ${{ github.run_number }} · Telepítés: töltsd le a Farmocska.apk fájlt a telefonon, és nyisd meg. A telefon rákérdez, engedélyezed-e az ismeretlen forrásból telepítést – engedélyezd. Letöltőoldal: https://sagiboti13-hue.github.io/Farmocska/letoltes.html"
+          files: Farmocska.apk
+          make_latest: true
