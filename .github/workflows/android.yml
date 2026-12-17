@@ -31,7 +31,7 @@ jobs:
           set -e
           mkdir app && cd app
           npm init -y >/dev/null
-          npm i @capacitor/core@9 @capacitor/cli@9 @capacitor/android@9 @capacitor/push-notifications@9 @capacitor/app@9 @capacitor/share@9 @capacitor/filesystem@9 @capacitor-community/speech-recognition@9
+          npm i @capacitor/core@9 @capacitor/cli@9 @capacitor/android@9 @capacitor/push-notifications@9 @capacitor/app@9 @capacitor/share@9 @capacitor/filesystem@9 @capacitor-community/speech-recognition@9 @capacitor-community/text-to-speech@9
           mkdir www
           echo '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=https://sagiboti13-hue.github.io/Farmocska/">Betöltés…' > www/index.html
           cat > capacitor.config.json <<'JSON'
@@ -67,7 +67,202 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <resources><color name="farm_green">#2F6B40</color></resources>
           XML
-          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"2.4.${{ github.run_number }}\"/" android/app/build.gradle
+          # 2.5: kezdőképernyő-widget + farmocska:// link
+          J=android/app/src/main/java/hu/farmocska/kezelo
+          mkdir -p $R/layout $R/xml $R/drawable
+          cat > $J/FarmWidget.java <<'FARMEOF'
+          package hu.farmocska.kezelo;
+
+          import android.app.PendingIntent;
+          import android.appwidget.AppWidgetManager;
+          import android.appwidget.AppWidgetProvider;
+          import android.content.ComponentName;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.content.SharedPreferences;
+          import android.net.Uri;
+          import android.view.View;
+          import android.widget.RemoteViews;
+          import org.json.JSONArray;
+          import org.json.JSONObject;
+
+          /** Farmocska kezdőképernyő-widget: a webes rész által küldött sorokat mutatja. */
+          public class FarmWidget extends AppWidgetProvider {
+              static final String PREFS = "farmocska_widget";
+              static final int[] ROW = {R.id.w_r0, R.id.w_r1, R.id.w_r2, R.id.w_r3, R.id.w_r4, R.id.w_r5};
+              static final int[] LAB = {R.id.w_l0, R.id.w_l1, R.id.w_l2, R.id.w_l3, R.id.w_l4, R.id.w_l5};
+              static final int[] VAL = {R.id.w_v0, R.id.w_v1, R.id.w_v2, R.id.w_v3, R.id.w_v4, R.id.w_v5};
+
+              @Override
+              public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) {
+                  for (int id : ids) mgr.updateAppWidget(id, build(ctx, id));
+              }
+
+              static PendingIntent open(Context ctx, String hash, int code) {
+                  Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("farmocska://open/" + hash));
+                  i.setPackage(ctx.getPackageName());
+                  i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                  return PendingIntent.getActivity(ctx, code, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+              }
+
+              static RemoteViews build(Context ctx, int wid) {
+                  RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.farm_widget);
+                  SharedPreferences p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+                  String json = p.getString("data", null);
+                  v.setOnClickPendingIntent(R.id.w_root, open(ctx, "", wid * 10));
+                  for (int k = 0; k < ROW.length; k++) v.setViewVisibility(ROW[k], View.GONE);
+                  if (json == null) {
+                      v.setTextViewText(R.id.w_sub, "Nyisd meg az appot");
+                      return v;
+                  }
+                  try {
+                      JSONObject o = new JSONObject(json);
+                      v.setTextViewText(R.id.w_sub, o.optString("ido", ""));
+                      JSONArray rows = o.optJSONArray("rows");
+                      int n = rows == null ? 0 : Math.min(rows.length(), ROW.length);
+                      for (int k = 0; k < n; k++) {
+                          JSONObject r = rows.getJSONObject(k);
+                          v.setViewVisibility(ROW[k], View.VISIBLE);
+                          v.setTextViewText(LAB[k], r.optString("l", ""));
+                          v.setTextViewText(VAL[k], r.optString("v", ""));
+                          v.setOnClickPendingIntent(ROW[k], open(ctx, r.optString("h", ""), wid * 10 + k + 1));
+                      }
+                  } catch (Exception e) {
+                      v.setTextViewText(R.id.w_sub, "Nyisd meg az appot");
+                  }
+                  return v;
+              }
+
+              static void updateAll(Context ctx) {
+                  AppWidgetManager mgr = AppWidgetManager.getInstance(ctx);
+                  int[] ids = mgr.getAppWidgetIds(new ComponentName(ctx, FarmWidget.class));
+                  for (int id : ids) mgr.updateAppWidget(id, build(ctx, id));
+              }
+          }
+          FARMEOF
+          cat > $J/FarmWidgetPlugin.java <<'FARMEOF'
+          package hu.farmocska.kezelo;
+
+          import com.getcapacitor.Plugin;
+          import com.getcapacitor.PluginCall;
+          import com.getcapacitor.PluginMethod;
+          import com.getcapacitor.annotation.CapacitorPlugin;
+
+          /** A webes rész ezen keresztül küldi el a widget adatait. */
+          @CapacitorPlugin(name = "FarmWidget")
+          public class FarmWidgetPlugin extends Plugin {
+              @PluginMethod
+              public void update(PluginCall call) {
+                  String data = call.getString("data", "");
+                  getContext().getSharedPreferences(FarmWidget.PREFS, android.content.Context.MODE_PRIVATE)
+                      .edit().putString("data", data).apply();
+                  FarmWidget.updateAll(getContext());
+                  call.resolve();
+              }
+          }
+          FARMEOF
+          cat > $R/layout/farm_widget.xml <<'FARMEOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent"
+              android:orientation="vertical" android:background="@drawable/farm_widget_bg" android:padding="12dp">
+              <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                  <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                      android:text="Farmocska" android:textColor="#FFFFFFFF" android:textSize="16sp" android:textStyle="bold" />
+                  <TextView android:id="@+id/w_sub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                      android:textColor="#B3FFFFFF" android:textSize="12sp" />
+              </LinearLayout>
+              <LinearLayout android:id="@+id/w_r0" android:layout_width="match_parent" android:layout_height="wrap_content"
+                  android:orientation="horizontal" android:background="@drawable/farm_widget_row" android:paddingStart="10dp" android:paddingEnd="10dp"
+                  android:paddingTop="5dp" android:paddingBottom="5dp" android:layout_marginTop="4dp" android:visibility="gone">
+                  <TextView android:id="@+id/w_l0" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                      android:textColor="#E6FFFFFF" android:textSize="14sp" android:maxLines="1" android:ellipsize="end" />
+                  <TextView android:id="@+id/w_v0" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                      android:textColor="#FFFFFFFF" android:textSize="15sp" android:textStyle="bold" android:maxLines="1" android:layout_marginStart="8dp" />
+              </LinearLayout>
+              <LinearLayout android:id="@+id/w_r1" android:layout_width="match_parent" android:layout_height="wrap_content"
+                  android:orientation="horizontal" android:background="@drawable/farm_widget_row" android:paddingStart="10dp" android:paddingEnd="10dp"
+                  android:paddingTop="5dp" android:paddingBottom="5dp" android:layout_marginTop="4dp" android:visibility="gone">
+                  <TextView android:id="@+id/w_l1" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                      android:textColor="#E6FFFFFF" android:textSize="14sp" android:maxLines="1" android:ellipsize="end" />
+                  <TextView android:id="@+id/w_v1" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                      android:textColor="#FFFFFFFF" android:textSize="15sp" android:textStyle="bold" android:maxLines="1" android:layout_marginStart="8dp" />
+              </LinearLayout>
+              <LinearLayout android:id="@+id/w_r2" android:layout_width="match_parent" android:layout_height="wrap_content"
+                  android:orientation="horizontal" android:background="@drawable/farm_widget_row" android:paddingStart="10dp" android:paddingEnd="10dp"
+                  android:paddingTop="5dp" android:paddingBottom="5dp" android:layout_marginTop="4dp" android:visibility="gone">
+                  <TextView android:id="@+id/w_l2" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                      android:textColor="#E6FFFFFF" android:textSize="14sp" android:maxLines="1" android:ellipsize="end" />
+                  <TextView android:id="@+id/w_v2" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                      android:textColor="#FFFFFFFF" android:textSize="15sp" android:textStyle="bold" android:maxLines="1" android:layout_marginStart="8dp" />
+              </LinearLayout>
+              <LinearLayout android:id="@+id/w_r3" android:layout_width="match_parent" android:layout_height="wrap_content"
+                  android:orientation="horizontal" android:background="@drawable/farm_widget_row" android:paddingStart="10dp" android:paddingEnd="10dp"
+                  android:paddingTop="5dp" android:paddingBottom="5dp" android:layout_marginTop="4dp" android:visibility="gone">
+                  <TextView android:id="@+id/w_l3" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                      android:textColor="#E6FFFFFF" android:textSize="14sp" android:maxLines="1" android:ellipsize="end" />
+                  <TextView android:id="@+id/w_v3" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                      android:textColor="#FFFFFFFF" android:textSize="15sp" android:textStyle="bold" android:maxLines="1" android:layout_marginStart="8dp" />
+              </LinearLayout>
+              <LinearLayout android:id="@+id/w_r4" android:layout_width="match_parent" android:layout_height="wrap_content"
+                  android:orientation="horizontal" android:background="@drawable/farm_widget_row" android:paddingStart="10dp" android:paddingEnd="10dp"
+                  android:paddingTop="5dp" android:paddingBottom="5dp" android:layout_marginTop="4dp" android:visibility="gone">
+                  <TextView android:id="@+id/w_l4" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                      android:textColor="#E6FFFFFF" android:textSize="14sp" android:maxLines="1" android:ellipsize="end" />
+                  <TextView android:id="@+id/w_v4" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                      android:textColor="#FFFFFFFF" android:textSize="15sp" android:textStyle="bold" android:maxLines="1" android:layout_marginStart="8dp" />
+              </LinearLayout>
+              <LinearLayout android:id="@+id/w_r5" android:layout_width="match_parent" android:layout_height="wrap_content"
+                  android:orientation="horizontal" android:background="@drawable/farm_widget_row" android:paddingStart="10dp" android:paddingEnd="10dp"
+                  android:paddingTop="5dp" android:paddingBottom="5dp" android:layout_marginTop="4dp" android:visibility="gone">
+                  <TextView android:id="@+id/w_l5" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                      android:textColor="#E6FFFFFF" android:textSize="14sp" android:maxLines="1" android:ellipsize="end" />
+                  <TextView android:id="@+id/w_v5" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                      android:textColor="#FFFFFFFF" android:textSize="15sp" android:textStyle="bold" android:maxLines="1" android:layout_marginStart="8dp" />
+              </LinearLayout>
+          </LinearLayout>
+          FARMEOF
+          cat > $R/xml/farm_widget_info.xml <<'FARMEOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:minWidth="180dp"
+              android:minHeight="110dp"
+              android:targetCellWidth="3"
+              android:targetCellHeight="2"
+              android:minResizeWidth="110dp"
+              android:minResizeHeight="70dp"
+              android:resizeMode="horizontal|vertical"
+              android:updatePeriodMillis="0"
+              android:initialLayout="@layout/farm_widget"
+              android:previewLayout="@layout/farm_widget"
+              android:description="@string/farm_widget_desc"
+              android:widgetCategory="home_screen" />
+          FARMEOF
+          cat > $R/drawable/farm_widget_bg.xml <<'FARMEOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#F02F6B40" />
+              <corners android:radius="22dp" />
+          </shape>
+          FARMEOF
+          cat > $R/drawable/farm_widget_row.xml <<'FARMEOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#26FFFFFF" />
+              <corners android:radius="10dp" />
+          </shape>
+          FARMEOF
+          cat > $R/values/farm_strings.xml <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources><string name="farm_widget_desc">Mai tojás, tej, teendők egy pillantásra</string></resources>
+          XML
+          sed -i 's/super.onCreate(savedInstanceState);/registerPlugin(FarmWidgetPlugin.class);\n        super.onCreate(savedInstanceState);/' $J/MainActivity.java
+          grep -q "registerPlugin(FarmWidgetPlugin.class)" $J/MainActivity.java
+          M=android/app/src/main/AndroidManifest.xml
+          perl -0pi -e 's#</intent-filter>#</intent-filter>\n            <intent-filter>\n                <action android:name="android.intent.action.VIEW" />\n                <category android:name="android.intent.category.DEFAULT" />\n                <category android:name="android.intent.category.BROWSABLE" />\n                <data android:scheme="farmocska" />\n            </intent-filter>#' $M
+          perl -0pi -e 's#</application>#    <receiver android:name=".FarmWidget" android:exported="false">\n            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="\@xml/farm_widget_info" />\n        </receiver>\n    </application>#' $M
+          grep -q 'farmocska' $M && grep -q 'FarmWidget' $M
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"2.5.${{ github.run_number }}\"/" android/app/build.gradle
           npx cap sync android
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
           cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
